@@ -181,7 +181,7 @@ export default function Footer() {
               </li>
               <li className="flex items-center gap-2 font-medium text-white">
                 <PhoneCall className="h-4 w-4 shrink-0 text-pearl-white" />
-                <span>Emergency Crisis Helpline: Call 952</span>
+                <span>National Toll-free helpline: 8335</span>
               </li>
             </ul>
           </div>

@@ -3,9 +3,9 @@
 import { useEffect, useRef, useState } from "react";
 
 const stats = [
-  { value: 1000, suffix: "+", label: "People Connected across networks" },
-  { value: 100, suffix: "+", label: "Individuals Supported directly" },
-  { value: 80, suffix: "+", label: "Community Conversations Hosted" },
+  { value: 1500, suffix: "+", label: "People Connected across networks" },
+  { value: 200, suffix: "", label: "Individuals Supported directly" },
+  { value: 100, suffix: "+", label: "Support Group Sessions" },
 ];
 
 function easeOutQuint(t: number) {

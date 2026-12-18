@@ -159,7 +159,7 @@ export default function ContactPage() {
             <div className="mt-4 rounded-xl border border-destructive/20 bg-background/60 p-3 text-xs">
               <div className="flex items-center gap-2 font-medium text-foreground">
                 <PhoneCall className="h-4 w-4 text-destructive" />
-                <span>National Emergency Crisis Helpline: Call <strong>952</strong> (Ethiopia)</span>
+                <span>National Toll-free helpline: <strong>8335</strong></span>
               </div>
             </div>
           </div>
