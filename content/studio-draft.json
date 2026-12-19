@@ -208,7 +208,7 @@
         {
           "id": "slide-mxu7un41",
           "type": "image",
-          "src": "/images/hero/slide-mxu7un41-mxu7wdxv.jpg",
+          "src": "",
           "alt": ""
         }
       ]
@@ -371,7 +371,7 @@
     }
   },
   "workflow": {
-    "hero": "ready",
+    "hero": "draft",
     "footer": "ready",
     "about": "ready",
     "impact": "ready",
