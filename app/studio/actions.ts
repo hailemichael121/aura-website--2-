@@ -133,11 +133,14 @@ export async function publishStudio(
           message: "Save studio draft",
         });
       }
+      const markedReady = patchMode === "ready" || itemMode === "ready";
       return {
         ok: true,
-        message: canPublishToGitHub()
-          ? "Draft saved. The public site is unchanged. You can leave and edit this again."
-          : "Draft saved on this computer. The public site is unchanged.",
+        message: markedReady
+          ? "Marked ready. The live site is unchanged until you press Publish ready."
+          : canPublishToGitHub()
+            ? "Draft saved. This is not ready, so the public site is unchanged."
+            : "Draft saved on this computer. The public site is unchanged.",
       };
     }
 
@@ -164,7 +167,7 @@ export async function publishStudio(
     }
     return {
       ok: true,
-      message: "Published. Preparing items stay hidden. Coming soon and live items are on the site. The live site will follow in a few minutes.",
+      message: "Published. Every section marked ready is saved. The live site usually updates in a few minutes. Refresh the public page after that.",
     };
   } catch (error) {
     const message = error instanceof Error ? error.message : "";

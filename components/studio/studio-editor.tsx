@@ -5,13 +5,13 @@ import { useRouter } from "next/navigation";
 import { publishStudio, rebuildStudio, logoutStudio, type StudioResult } from "@/app/studio/actions";
 import type { StudioDraft } from "@/lib/studio-content";
 import type { PromotionStatus, SitePromotion } from "@/lib/site-campaigns";
-import { ArrowDown, ArrowUp, BarChart3, Check, LogOut, Maximize2, Megaphone, Monitor, Phone, Plus, Save, Send, Smartphone, Pencil, Trash2, Users, X } from "lucide-react";
+import { ArrowDown, ArrowUp, BarChart3, Check, ClipboardList, LogOut, Maximize2, Megaphone, Monitor, Phone, Plus, Save, Send, Smartphone, Pencil, Trash2, Users, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 
-type Section = "hero" | "menu" | "footer" | "about" | "impact" | "helpline" | "programs" | "campaigns" | "board";
+type Section = "queue" | "hero" | "menu" | "footer" | "about" | "impact" | "helpline" | "programs" | "campaigns" | "board";
 
 function newId() {
   return `item-${Date.now().toString(36)}`;
@@ -151,7 +151,38 @@ export default function StudioEditor({
     form.requestSubmit(control);
   };
 
+  const queue = useMemo(() => {
+    const sections = [
+      { id: "hero" as const, label: "Hero banner", ready: draft.workflow.hero === "ready" },
+      { id: "impact" as const, label: "Impact numbers", ready: draft.workflow.impact === "ready" },
+      { id: "menu" as const, label: "Menu", ready: draft.workflow.footer === "ready" },
+      { id: "footer" as const, label: "Footer", ready: draft.workflow.footer === "ready" },
+      { id: "helpline" as const, label: "Helpline", ready: draft.workflow.helpline === "ready" },
+      { id: "about" as const, label: "About us", ready: draft.workflow.about === "ready" },
+      { id: "programs" as const, label: "Program names", ready: draft.workflow.hero === "ready" },
+      { id: "board" as const, label: "Board", ready: draft.workflow.board === "ready" },
+      { id: "campaigns" as const, label: "Campaigns", ready: draft.workflow.campaigns === "ready" },
+    ];
+    const items = [
+      ...draft.campaigns.map((item) => ({
+        id: "campaigns" as const,
+        label: item.title || "Untitled campaign",
+        ready: item.workflow !== "draft",
+      })),
+      ...draft.board.map((member) => ({
+        id: "board" as const,
+        label: member.name || "Unnamed board member",
+        ready: member.workflow !== "draft",
+      })),
+    ];
+    return {
+      drafts: [...sections.filter((row) => !row.ready), ...items.filter((row) => !row.ready)],
+      ready: [...sections.filter((row) => row.ready), ...items.filter((row) => row.ready)],
+    };
+  }, [draft]);
+
   const nav = [
+    { id: "queue" as const, label: "Drafts and ready", hint: "What will publish", icon: ClipboardList, count: `${queue.drafts.length} draft` },
     { id: "hero" as const, label: "Hero banner", hint: "Home headline and buttons", icon: Megaphone, count: draft.workflow.hero === "ready" ? "Ready" : "Draft" },
     { id: "impact" as const, label: "Impact numbers", hint: "Home page counters", icon: BarChart3, count: draft.workflow.impact === "ready" ? "Ready" : "Draft" },
     { id: "menu" as const, label: "Menu", hint: "Top navigation names", icon: Megaphone, count: String(draft.site.nav.links.length) },
@@ -233,6 +264,7 @@ export default function StudioEditor({
           <aside className="hidden h-full w-64 shrink-0 overflow-hidden border-r border-white/40 bg-white/40 backdrop-blur-xl md:flex md:flex-col">
             <div className="min-h-0 flex-1 space-y-5 overflow-y-auto p-4">
               {[
+                ["Status", ["queue"]],
                 ["Home", ["hero", "impact"]],
                 ["Site", ["menu", "footer", "helpline"]],
                 ["Pages", ["about", "programs", "board", "campaigns"]],
@@ -312,6 +344,38 @@ export default function StudioEditor({
             </p>
           ) : null}
 
+          <section className={`space-y-4 rounded-2xl border border-border bg-card p-5 ${section === "queue" ? "" : "hidden"}`}>
+            <div>
+              <h2 className="text-lg font-semibold">Drafts and ready</h2>
+              <p className="mt-1 text-sm text-muted-foreground">Drafts stay off the live site. Publish ready sends only the ready list.</p>
+            </div>
+            <div className="grid gap-4 md:grid-cols-2">
+              <div className="rounded-2xl border border-amber-200 bg-amber-50/70 p-4">
+                <p className="text-sm font-semibold text-amber-800">Drafts · {queue.drafts.length}</p>
+                <div className="mt-3 space-y-2">
+                  {queue.drafts.length === 0 ? <p className="text-sm text-muted-foreground">No drafts.</p> : null}
+                  {queue.drafts.map((row) => (
+                    <button key={`draft-${row.id}-${row.label}`} type="button" onClick={() => setSection(row.id)} className="flex w-full items-center justify-between rounded-full border border-amber-200 bg-white/70 px-3 py-2 text-left text-sm">
+                      <span>{row.label}</span>
+                      <span className="text-[11px] font-medium text-amber-700">Draft</span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+              <div className="rounded-2xl border border-primary/20 bg-primary/5 p-4">
+                <p className="text-sm font-semibold text-primary">Marked ready · {queue.ready.length}</p>
+                <div className="mt-3 space-y-2">
+                  {queue.ready.length === 0 ? <p className="text-sm text-muted-foreground">Nothing is marked ready.</p> : null}
+                  {queue.ready.map((row) => (
+                    <button key={`ready-${row.id}-${row.label}`} type="button" onClick={() => setSection(row.id)} className="flex w-full items-center justify-between rounded-full border border-primary/15 bg-white/70 px-3 py-2 text-left text-sm">
+                      <span>{row.label}</span>
+                      <span className="text-[11px] font-medium text-primary">Ready</span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </section>
           <section className={`space-y-3 rounded-2xl border border-border bg-card p-5 ${section === "hero" ? "" : "hidden"}`}>
             <div className="flex flex-wrap items-center justify-between gap-2">
               <h2 className="text-lg font-semibold">Hero banner</h2>
@@ -993,6 +1057,12 @@ export default function StudioEditor({
             className="overflow-hidden border border-white/50 bg-background/90 shadow-2xl"
             style={{ width: frameWidth, transform: `scale(${previewScale})`, transformOrigin: "top left", borderRadius: wide ? 28 : 32 }}
           >
+            {section === "queue" ? (
+              <div className="space-y-4 p-5">
+                <p className="text-sm font-semibold">Drafts stay hidden. Ready items publish together.</p>
+                <p className="text-sm text-muted-foreground">{queue.drafts.length} draft · {queue.ready.length} ready</p>
+              </div>
+            ) : null}
             {section === "hero" ? (
               <div className={`relative overflow-hidden bg-primary text-white ${wide ? "h-[640px]" : "h-[720px]"}`}>
                 {(() => {
