@@ -150,7 +150,7 @@
   ],
   "site": {
     "hero": {
-      "eyebrow": "This is yihun testing it",
+      "eyebrow": "Alliance for Understanding Recovery & Awareness",
       "headline": "Mental Wellbeing for All!",
       "body": "AURA creates safe spaces for open conversation, recovery support, and mental wellness awareness across Ethiopian communities. We break stigma and foster healing through peer circles, public dialogues, and community care.",
       "buttons": [
@@ -204,59 +204,6 @@
           "type": "image",
           "src": "/images/hero/community-dialogue-6.webp",
           "alt": "Engaged participants in mental wellness training"
-        }
-      ]
-    },
-    "programs": {
-      "categories": [
-        {
-          "id": "family-time",
-          "label": "Weekly Family Time"
-        },
-        {
-          "id": "virtual-trainings",
-          "label": "Virtual trainings"
-        },
-        {
-          "id": "in-person-trainings",
-          "label": "In-person trainings"
-        },
-        {
-          "id": "community-workshops",
-          "label": "Community workshops"
-        }
-      ]
-    },
-    "nav": {
-      "brand": "AURA",
-      "links": [
-        {
-          "label": "Home",
-          "href": "/"
-        },
-        {
-          "label": "About Us",
-          "href": "/about"
-        },
-        {
-          "label": "Program and Event",
-          "href": "/programs"
-        },
-        {
-          "label": "Community",
-          "href": "/community"
-        },
-        {
-          "label": "Resources",
-          "href": "/resources"
-        },
-        {
-          "label": "Get Involved",
-          "href": "/get-involved"
-        },
-        {
-          "label": "Contact Us",
-          "href": "/contact"
         }
       ]
     },
@@ -360,6 +307,59 @@
           "role": "Co-Founder",
           "photo": "/images/team/architecture/meseret-gossa.webp",
           "bio": "Meseret Gossa is a Co-Founder of AURA, contributing to organizational vision, initiative design, and stakeholder collaboration. She works closely with the founding team to build sustainable pathways for mental health advocacy and community recovery."
+        }
+      ]
+    },
+    "nav": {
+      "brand": "AURA",
+      "links": [
+        {
+          "label": "Home",
+          "href": "/"
+        },
+        {
+          "label": "About Us",
+          "href": "/about"
+        },
+        {
+          "label": "Program and Event",
+          "href": "/programs"
+        },
+        {
+          "label": "Community",
+          "href": "/community"
+        },
+        {
+          "label": "Resources",
+          "href": "/resources"
+        },
+        {
+          "label": "Get Involved",
+          "href": "/get-involved"
+        },
+        {
+          "label": "Contact Us",
+          "href": "/contact"
+        }
+      ]
+    },
+    "programs": {
+      "categories": [
+        {
+          "id": "family-time",
+          "label": "Weekly Family Time"
+        },
+        {
+          "id": "virtual-trainings",
+          "label": "Virtual trainings"
+        },
+        {
+          "id": "in-person-trainings",
+          "label": "In-person trainings"
+        },
+        {
+          "id": "community-workshops",
+          "label": "Community workshops"
         }
       ]
     }
