@@ -376,6 +376,22 @@
   color: #fff !important;
 }
 
+.page-section-card {
+  transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
+}
+
+.page-section-card:hover {
+  transform: translateY(-4px);
+  border-color: color-mix(in srgb, var(--primary) 35%, transparent);
+  box-shadow: 0 16px 32px rgb(15 23 42 / 8%);
+}
+
+.page-section-quote,
+.page-section-cta,
+.page-section-banner {
+  animation: aura-fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
 .studio-shell button.studio-danger {
   background: #dc2626 !important;
   color: #fff !important;

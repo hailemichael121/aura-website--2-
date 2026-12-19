@@ -12,6 +12,7 @@ import EmptyFeedState from "@/components/empty-feed-state";
 import PromotionCard from "@/components/promotion-card";
 import { getActivePromotions, type SitePromotion } from "@/lib/site-campaigns";
 import { getSiteCopy } from "@/lib/site-content";
+import PageSections from "@/components/page-sections";
 import { SITE_URL } from "@/lib/site-contact";
 
 export const metadata: Metadata = {
@@ -115,6 +116,7 @@ export default function ProgramsPage() {
 
   return (
     <div className="min-h-screen bg-background pt-[4.75rem]">
+      <PageSections page="programs" slot="top" />
       <div className="mx-auto max-w-6xl px-4 md:px-6 lg:px-8">
         <header className="border-b border-border py-6">
           <p className="text-xs font-medium uppercase tracking-[0.12em] text-muted-foreground">
@@ -189,6 +191,7 @@ export default function ProgramsPage() {
           )}
         </section>
       </div>
+      <PageSections page="programs" slot="end" />
     </div>
   );
 }

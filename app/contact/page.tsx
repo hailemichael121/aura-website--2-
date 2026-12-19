@@ -4,6 +4,7 @@ import { TelegramIcon, LinkedInIcon } from "@/components/brand-icons";
 import ContactForm from "@/components/contact-form";
 import { SITE_EMAILS } from "@/lib/site-contact";
 import { getHelpline } from "@/lib/site-content";
+import PageSections from "@/components/page-sections";
 import { SITE_SOCIAL } from "@/lib/site-social";
 import { JsonLd } from "@/components/json-ld";
 
@@ -41,6 +42,7 @@ export default function ContactPage() {
   return (
     <div className="min-h-screen bg-background pt-24 text-foreground">
       <JsonLd data={contactSchema} />
+      <PageSections page="contact" slot="top" />
 
       {/* Header Banner */}
       <section className="border-b border-border bg-muted/20 py-12 md:py-16">
@@ -169,6 +171,7 @@ export default function ContactPage() {
           </div>
         </div>
       </section>
+      <PageSections page="contact" slot="end" />
     </div>
   );
 }

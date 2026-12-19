@@ -1,4 +1,4 @@
-import { getAllBoardMembers, getSiteCopy } from "@/lib/site-content";
+import { getAllBoardMembers, getPageSections, getSiteCopy } from "@/lib/site-content";
 import { SITE_PROMOTIONS } from "@/lib/site-campaigns";
 import type { StudioDraft } from "@/lib/studio-content";
 
@@ -25,6 +25,11 @@ export function filesForPublish(draft: StudioDraft, files: GitFile[]): GitFile[]
     const previous = SITE_PROMOTIONS.find((row) => row.id === item.id);
     return previous ? [strip(previous)] : [];
   });
+  const sections = draft.sections.flatMap((section) => {
+    if (section.workflow !== "draft") return [strip(section)];
+    const previous = getPageSections().find((row) => row.id === section.id);
+    return previous ? [strip(previous)] : [];
+  });
   const board = draft.board.flatMap((member) => {
     if (member.workflow !== "draft") return [strip(member)];
     const previous = getAllBoardMembers().find((row) => row.name === member.name);
@@ -39,6 +44,9 @@ export function filesForPublish(draft: StudioDraft, files: GitFile[]): GitFile[]
     }
     if (file.path === "content/board.json") {
       return [{ path: file.path, bytes: Buffer.from(`${JSON.stringify({ members: board }, null, 2)}\n`) }];
+    }
+    if (file.path === "content/page-sections.json") {
+      return [{ path: file.path, bytes: Buffer.from(`${JSON.stringify({ sections }, null, 2)}\n`) }];
     }
     if (file.path === "content/site-copy.json") {
       const changed = ready.hero === "ready" || ready.footer === "ready" || ready.about === "ready";

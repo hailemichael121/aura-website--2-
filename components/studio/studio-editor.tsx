@@ -1,9 +1,10 @@
 "use client";
 
-import { useActionState, useEffect, useMemo, useRef, useState } from "react";
+import { startTransition, useActionState, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { publishStudio, rebuildStudio, logoutStudio, type StudioResult } from "@/app/studio/actions";
 import type { StudioDraft } from "@/lib/studio-content";
+import { PAGE_OPTIONS, SECTION_TEMPLATES, type PageId, type PageSection, type SectionSlot } from "@/lib/page-sections";
 import type { PromotionStatus, SitePromotion } from "@/lib/site-campaigns";
 import { ArrowDown, ArrowUp, BarChart3, Check, ClipboardList, LogOut, Maximize2, Megaphone, Monitor, Phone, Plus, Save, Send, Smartphone, Pencil, Trash2, Users, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -11,10 +12,15 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 
-type Section = "queue" | "hero" | "menu" | "footer" | "about" | "impact" | "helpline" | "programs" | "campaigns" | "board";
+type Section = "queue" | "layout" | "hero" | "menu" | "footer" | "about" | "impact" | "helpline" | "programs" | "campaigns" | "board";
 
 function newId() {
   return `item-${Date.now().toString(36)}`;
+}
+
+function studioMedia(src: string) {
+  if (!src || src.startsWith("blob:")) return src;
+  return `/studio/media?src=${encodeURIComponent(src)}`;
 }
 
 function withinDates(item: SitePromotion) {
@@ -52,6 +58,9 @@ export default function StudioEditor({
 }) {
   const [draft, setDraft] = useState<StudioDraft>(initial);
   const [section, setSection] = useState<Section>("hero");
+  const [layoutPage, setLayoutPage] = useState<PageId>("home");
+  const [layoutSlot, setLayoutSlot] = useState<SectionSlot>("end");
+  const [openSectionId, setOpenSectionId] = useState<string | null>(null);
   const [openId, setOpenId] = useState<string | null>(null);
   const [heroIndex, setHeroIndex] = useState(0);
   const [fullPreview, setFullPreview] = useState(false);
@@ -61,6 +70,7 @@ export default function StudioEditor({
   const frameRef = useRef<HTMLDivElement>(null);
   const [frameHeight, setFrameHeight] = useState(640);
   const formRef = useRef<HTMLFormElement>(null);
+  const pendingFiles = useRef<Record<string, File>>({});
   const [previews, setPreviews] = useState<Record<string, string>>({});
   const [publishState, publishAction, publishing] = useActionState<StudioResult | null, FormData>(
     publishStudio,
@@ -68,6 +78,7 @@ export default function StudioEditor({
   );
   const [rebuildState, setRebuildState] = useState<StudioResult | null>(null);
   const [rebuilding, setRebuilding] = useState(false);
+  const [confirmAction, setConfirmAction] = useState<"publish" | "rebuild" | null>(null);
   const router = useRouter();
 
   const dirty = useMemo(
@@ -142,13 +153,17 @@ export default function StudioEditor({
     if (block) block.value = workflowPatch;
     const item = form.querySelector<HTMLInputElement>('input[name="itemPatch"]');
     if (item) item.value = itemPatch;
-    const control = document.createElement("button");
-    control.type = "submit";
-    control.name = "intent";
-    control.value = intent;
-    control.hidden = true;
-    form.appendChild(control);
-    form.requestSubmit(control);
+    const data = new FormData(form);
+    data.set("intent", intent);
+    data.set("publishItem", itemId);
+    data.set("workflowPatch", workflowPatch);
+    data.set("itemPatch", itemPatch);
+    for (const [name, file] of Object.entries(pendingFiles.current)) {
+      data.set(name, file);
+    }
+    startTransition(() => {
+      publishAction(data);
+    });
   };
 
   const queue = useMemo(() => {
@@ -162,6 +177,7 @@ export default function StudioEditor({
       { id: "programs" as const, label: "Program names", ready: draft.workflow.hero === "ready" },
       { id: "board" as const, label: "Board", ready: draft.workflow.board === "ready" },
       { id: "campaigns" as const, label: "Campaigns", ready: draft.workflow.campaigns === "ready" },
+      { id: "layout" as const, label: "Page layout", ready: draft.workflow.sections === "ready" },
     ];
     const items = [
       ...draft.campaigns.map((item) => ({
@@ -174,6 +190,11 @@ export default function StudioEditor({
         label: member.name || "Unnamed board member",
         ready: member.workflow !== "draft",
       })),
+      ...draft.sections.map((item) => ({
+        id: "layout" as const,
+        label: item.title || "Untitled section",
+        ready: item.workflow !== "draft",
+      })),
     ];
     return {
       drafts: [...sections.filter((row) => !row.ready), ...items.filter((row) => !row.ready)],
@@ -183,6 +204,7 @@ export default function StudioEditor({
 
   const nav = [
     { id: "queue" as const, label: "Drafts and ready", hint: "What will publish", icon: ClipboardList, count: `${queue.drafts.length} draft` },
+    { id: "layout" as const, label: "Page layout", hint: "Add sections to pages", icon: Plus, count: String(draft.sections.length) },
     { id: "hero" as const, label: "Hero banner", hint: "Home headline and buttons", icon: Megaphone, count: draft.workflow.hero === "ready" ? "Ready" : "Draft" },
     { id: "impact" as const, label: "Impact numbers", hint: "Home page counters", icon: BarChart3, count: draft.workflow.impact === "ready" ? "Ready" : "Draft" },
     { id: "menu" as const, label: "Menu", hint: "Top navigation names", icon: Megaphone, count: String(draft.site.nav.links.length) },
@@ -218,10 +240,15 @@ export default function StudioEditor({
             {dirty ? "Unsaved changes" : fromDraft ? "Draft on file" : "In sync with live"}
           </span>
           <div className="ml-auto flex items-center gap-2">
-              <Button type="button" size="sm" className="is-on" disabled={publishing} onClick={() => submitIntent("publish")}>
+              <Button type="button" size="sm" className="is-on" disabled={publishing} onClick={() => setConfirmAction("publish")}>
                 <Send className="h-4 w-4" />
                 Publish ready
               </Button>
+              {canRebuild ? (
+                <Button type="button" size="sm" variant="outline" disabled={rebuilding} onClick={() => setConfirmAction("rebuild")}>
+                  {rebuilding ? "Starting rebuild…" : "Rebuild site"}
+                </Button>
+              ) : null}
               {section === "campaigns" ? (
                 <Button
                   type="button"
@@ -267,7 +294,7 @@ export default function StudioEditor({
                 ["Status", ["queue"]],
                 ["Home", ["hero", "impact"]],
                 ["Site", ["menu", "footer", "helpline"]],
-                ["Pages", ["about", "programs", "board", "campaigns"]],
+                ["Pages", ["layout", "about", "programs", "board", "campaigns"]],
               ].map(([group, ids]) => (
                 <div key={String(group)}>
                   <p className="px-2 pb-1.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">{group}</p>
@@ -376,6 +403,120 @@ export default function StudioEditor({
               </div>
             </div>
           </section>
+          <section className={`space-y-4 rounded-2xl border border-border bg-card p-5 ${section === "layout" ? "" : "hidden"}`}>
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h2 className="text-lg font-semibold">Page layout</h2>
+                <p className="text-sm text-muted-foreground">Choose a page, choose where the section sits, then add a ready-made block.</p>
+              </div>
+              <div className="flex gap-2">
+                <Button type="button" size="sm" variant="outline" disabled={publishing} onClick={() => submitIntent("draft", "", "sections:draft")}><Save className="h-4 w-4" />Save draft</Button>
+                <Button type="button" size="sm" className="is-on" disabled={publishing} onClick={() => submitIntent("draft", "", "sections:ready")}><Check className="h-4 w-4" />Mark ready</Button>
+              </div>
+            </div>
+            <div className="flex flex-wrap gap-2">
+              {PAGE_OPTIONS.map((page) => (
+                <button key={page.id} type="button" onClick={() => { setLayoutPage(page.id); setLayoutSlot(page.slots[0]); }} className={`rounded-full border px-3 py-1.5 text-sm ${layoutPage === page.id ? "studio-nav-active" : "border-border bg-background"}`}>
+                  {page.label}
+                </button>
+              ))}
+            </div>
+            <div className="flex flex-wrap gap-2">
+              {(PAGE_OPTIONS.find((page) => page.id === layoutPage)?.slots ?? ["end"]).map((slot) => (
+                <button key={slot} type="button" onClick={() => setLayoutSlot(slot)} className={`rounded-full border px-3 py-1.5 text-sm ${layoutSlot === slot ? "is-on bg-primary text-white" : "border-border"}`}>
+                  {slot === "after-hero" ? "After hero" : slot === "after-impact" ? "After impact numbers" : slot === "top" ? "Top of page" : "End of page"}
+                </button>
+              ))}
+            </div>
+            <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+              {SECTION_TEMPLATES.map((template) => (
+                <button
+                  key={template.kind}
+                  type="button"
+                  className="rounded-2xl border border-border bg-background p-4 text-left transition hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md"
+                  onClick={() => {
+                    const id = `section-${Date.now().toString(36)}`;
+                    const next: PageSection = {
+                      id,
+                      page: layoutPage,
+                      slot: layoutSlot,
+                      kind: template.kind,
+                      workflow: "draft",
+                      enabled: true,
+                      eyebrow: template.eyebrow,
+                      title: template.title,
+                      body: template.body,
+                      buttonLabel: template.kind === "cta" || template.kind === "banner" ? "Contact us" : "",
+                      buttonHref: template.kind === "cta" || template.kind === "banner" ? "/contact" : "",
+                      image: "",
+                      items: template.items,
+                    };
+                    setOpenSectionId(id);
+                    setDraft((current) => ({ ...current, sections: [...current.sections, next], workflow: { ...current.workflow, sections: "draft" } }));
+                  }}
+                >
+                  <p className="font-semibold">{template.label}</p>
+                  <p className="mt-1 text-xs text-muted-foreground">{template.hint}</p>
+                </button>
+              ))}
+            </div>
+            <div className="space-y-3">
+              {draft.sections.filter((item) => item.page === layoutPage).map((item, index, list) => (
+                <article key={item.id} className="rounded-2xl border border-border p-4">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <button type="button" className="text-left" onClick={() => setOpenSectionId(openSectionId === item.id ? null : item.id)}>
+                      <p className="font-semibold">{item.title}</p>
+                      <p className="text-xs text-muted-foreground">{item.kind} · {item.slot} · {item.workflow === "draft" ? "Draft" : "Ready"}</p>
+                    </button>
+                    <div className="flex gap-1">
+                      <Button type="button" size="sm" variant="outline" disabled={index === 0} onClick={() => setDraft((current) => {
+                        const sections = [...current.sections];
+                        const from = sections.findIndex((row) => row.id === item.id);
+                        const prev = sections.findIndex((row, i) => row.page === layoutPage && i < from);
+                        if (from < 0 || prev < 0) return current;
+                        [sections[prev], sections[from]] = [sections[from], sections[prev]];
+                        return { ...current, sections };
+                      })}><ArrowUp className="h-4 w-4" /></Button>
+                      <Button type="button" size="sm" variant="outline" onClick={() => submitIntent("draft", "", "", `${item.id}:draft`)}>Save draft</Button>
+                      <Button type="button" size="sm" className="is-on" onClick={() => submitIntent("draft", "", "", `${item.id}:ready`)}>Mark ready</Button>
+                      <Button type="button" size="sm" className="studio-danger" onClick={() => setDraft((current) => ({ ...current, sections: current.sections.filter((row) => row.id !== item.id) }))}><Trash2 className="h-4 w-4" /></Button>
+                    </div>
+                  </div>
+                  {openSectionId === item.id ? (
+                    <div className="mt-3 grid gap-2">
+                      <Input value={item.eyebrow} onChange={(e) => setDraft((c) => ({ ...c, sections: c.sections.map((row) => row.id === item.id ? { ...row, eyebrow: e.target.value } : row) }))} />
+                      <Input value={item.title} onChange={(e) => setDraft((c) => ({ ...c, sections: c.sections.map((row) => row.id === item.id ? { ...row, title: e.target.value } : row) }))} />
+                      <Textarea value={item.body} onChange={(e) => setDraft((c) => ({ ...c, sections: c.sections.map((row) => row.id === item.id ? { ...row, body: e.target.value } : row) }))} />
+                      <div className="grid gap-2 sm:grid-cols-2">
+                        <Input value={item.buttonLabel} placeholder="Button label" onChange={(e) => setDraft((c) => ({ ...c, sections: c.sections.map((row) => row.id === item.id ? { ...row, buttonLabel: e.target.value } : row) }))} />
+                        <Input value={item.buttonHref} placeholder="Button link" onChange={(e) => setDraft((c) => ({ ...c, sections: c.sections.map((row) => row.id === item.id ? { ...row, buttonHref: e.target.value } : row) }))} />
+                      </div>
+                      {item.kind === "split" ? (
+                        <Input name={`file:section:${item.id}`} type="file" accept="image/jpeg,image/png,image/webp" onChange={(event) => {
+                          const file = event.target.files?.[0];
+                          const key = `section:${item.id}`;
+                          if (file) pendingFiles.current[`file:${key}`] = file;
+                          else delete pendingFiles.current[`file:${key}`];
+                          setPreviews((current) => {
+                            if (current[key]) URL.revokeObjectURL(current[key]);
+                            if (!file) return current;
+                            return { ...current, [key]: URL.createObjectURL(file) };
+                          });
+                        }} />
+                      ) : null}
+                      {item.items.map((card, cardIndex) => (
+                        <div key={cardIndex} className="grid gap-2 sm:grid-cols-2">
+                          <Input value={card.title} onChange={(e) => setDraft((c) => ({ ...c, sections: c.sections.map((row) => row.id === item.id ? { ...row, items: row.items.map((entry, i) => i === cardIndex ? { ...entry, title: e.target.value } : entry) } : row) }))} />
+                          <Input value={card.text} onChange={(e) => setDraft((c) => ({ ...c, sections: c.sections.map((row) => row.id === item.id ? { ...row, items: row.items.map((entry, i) => i === cardIndex ? { ...entry, text: e.target.value } : entry) } : row) }))} />
+                        </div>
+                      ))}
+                    </div>
+                  ) : null}
+                </article>
+              ))}
+              {draft.sections.every((item) => item.page !== layoutPage) ? <p className="text-sm text-muted-foreground">No added sections on this page yet.</p> : null}
+            </div>
+          </section>
           <section className={`space-y-3 rounded-2xl border border-border bg-card p-5 ${section === "hero" ? "" : "hidden"}`}>
             <div className="flex flex-wrap items-center justify-between gap-2">
               <h2 className="text-lg font-semibold">Hero banner</h2>
@@ -406,7 +547,7 @@ export default function StudioEditor({
               </Button>
             </div>
             {draft.site.hero.slides.map((slide, index) => {
-              const media = previews[`slide:${slide.id}`] || slide.src;
+              const media = previews[`slide:${slide.id}`] || studioMedia(slide.src);
               return (
               <article key={slide.id} className={`overflow-hidden rounded-2xl border bg-background ${heroIndex === index ? "border-primary" : "border-border"}`}>
                 <button type="button" className="relative block h-44 w-full bg-zinc-800" onClick={() => { setHeroIndex(index); if (media) setPhotoZoom(media); }}>
@@ -440,6 +581,8 @@ export default function StudioEditor({
                     onChange={(event) => {
                       const file = event.target.files?.[0];
                       const key = `slide:${slide.id}`;
+                      if (file) pendingFiles.current[`file:${key}`] = file;
+                      else delete pendingFiles.current[`file:${key}`];
                       setHeroIndex(index);
                       setPreviews((current) => {
                         if (current[key]) URL.revokeObjectURL(current[key]);
@@ -759,7 +902,7 @@ export default function StudioEditor({
 
               {draft.campaigns.map((item, index) => {
                 const open = openId === item.id;
-                const picture = previews[item.id] || item.image;
+                const picture = previews[item.id] || studioMedia(item.image);
                 return (
                   <article
                     key={item.id}
@@ -1000,8 +1143,8 @@ export default function StudioEditor({
                     ) : null}
                     <div className={open ? "border-t border-border px-4 py-4" : "hidden"}>
                       {(previews[item.id] || item.image) ? (
-                        <button type="button" className="mb-3 block w-full" onClick={() => setPhotoZoom(previews[item.id] || item.image)}>
-                          <img src={previews[item.id] || item.image} alt={item.imageAlt} className="h-40 w-full rounded-xl object-cover" />
+                        <button type="button" className="mb-3 block w-full" onClick={() => setPhotoZoom(previews[item.id] || studioMedia(item.image))}>
+                          <img src={previews[item.id] || studioMedia(item.image)} alt={item.imageAlt} className="h-40 w-full rounded-xl object-cover" />
                         </button>
                       ) : null}
                       <Label htmlFor={`file-${item.id}`}>Replace picture</Label>
@@ -1014,6 +1157,8 @@ export default function StudioEditor({
                         className="mt-1.5"
                         onChange={(event) => {
                           const file = event.target.files?.[0];
+                          if (file) pendingFiles.current[`file:${item.id}`] = file;
+                          else delete pendingFiles.current[`file:${item.id}`];
                           setPreviews((current) => {
                             const previous = current[item.id];
                             if (previous) URL.revokeObjectURL(previous);
@@ -1057,6 +1202,22 @@ export default function StudioEditor({
             className="overflow-hidden border border-white/50 bg-background/90 shadow-2xl"
             style={{ width: frameWidth, transform: `scale(${previewScale})`, transformOrigin: "top left", borderRadius: wide ? 28 : 32 }}
           >
+            {section === "layout" ? (
+              <div className="space-y-4 bg-background p-6">
+                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-primary">{PAGE_OPTIONS.find((page) => page.id === layoutPage)?.label}</p>
+                {draft.sections.filter((item) => item.page === layoutPage && item.enabled).map((item) => (
+                  <article key={item.id} className="page-section-card rounded-2xl border border-border p-5">
+                    <p className="text-xs uppercase tracking-wide text-primary">{item.eyebrow}</p>
+                    <h3 className="mt-1 text-2xl font-bold">{item.title}</h3>
+                    <p className="mt-2 text-sm text-muted-foreground">{item.body}</p>
+                    {item.kind === "split" && (previews[`section:${item.id}`] || item.image) ? (
+                      <img src={previews[`section:${item.id}`] || studioMedia(item.image)} alt="" className="mt-3 h-40 w-full rounded-xl object-cover" />
+                    ) : null}
+                  </article>
+                ))}
+                {draft.sections.every((item) => item.page !== layoutPage) ? <p className="text-sm text-muted-foreground">Add a section to preview it here.</p> : null}
+              </div>
+            ) : null}
             {section === "queue" ? (
               <div className="space-y-4 p-5">
                 <p className="text-sm font-semibold">Drafts stay hidden. Ready items publish together.</p>
@@ -1067,7 +1228,7 @@ export default function StudioEditor({
               <div className={`relative overflow-hidden bg-primary text-white ${wide ? "h-[640px]" : "h-[720px]"}`}>
                 {(() => {
                   const slide = draft.site.hero.slides[heroIndex] ?? draft.site.hero.slides[0];
-                  const media = slide ? previews[`slide:${slide.id}`] || slide.src : "";
+                  const media = slide ? previews[`slide:${slide.id}`] || studioMedia(slide.src) : "";
                   return (
                     <div className="hero-slide-layer hero-slide-layer--active pointer-events-none absolute inset-0">
                       {slide?.type === "video" && media ? (
@@ -1326,7 +1487,7 @@ export default function StudioEditor({
                     className="flex w-full items-center gap-2 rounded-xl border border-border p-2 text-left hover:border-primary/40"
                   >
                     <span className="h-10 w-14 overflow-hidden rounded bg-muted">
-                      {item.image ? <img src={previews[item.id] || item.image} alt="" className="h-full w-full object-cover" /> : null}
+                      {item.image ? <img src={previews[item.id] || studioMedia(item.image)} alt="" className="h-full w-full object-cover" /> : null}
                     </span>
                     <span className="min-w-0">
                       <span className="block truncate text-sm font-medium">{item.title || "Untitled"}</span>
@@ -1342,7 +1503,7 @@ export default function StudioEditor({
                   {previews[previewItem.id] || previewItem.image ? (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img
-                      src={previews[previewItem.id] || previewItem.image}
+                      src={previews[previewItem.id] || studioMedia(previewItem.image)}
                       alt={previewItem.imageAlt || previewItem.title}
                       className="max-h-56 w-full object-contain transition-opacity"
                     />
@@ -1383,27 +1544,67 @@ export default function StudioEditor({
           </div>
         </aside>
         </div>
-        {canRebuild ? (
-          <div className="border-t border-border px-4 py-2">
-            <Button
-              type="button"
-              variant="ghost"
-              size="sm"
-              disabled={rebuilding}
-              onClick={async () => {
-                setRebuilding(true);
-                try {
-                  setRebuildState(await rebuildStudio());
-                } finally {
-                  setRebuilding(false);
-                }
-              }}
-            >
-              {rebuilding ? "Starting rebuild…" : "Rebuild site"}
-            </Button>
+        </form>
+      {confirmAction ? (
+        <div className="fixed inset-0 z-[70] flex items-center justify-center bg-black/40 p-4" onClick={() => setConfirmAction(null)}>
+          <div className="w-full max-w-md rounded-3xl border border-white/50 bg-white/90 p-5 shadow-2xl backdrop-blur-xl" onClick={(event) => event.stopPropagation()}>
+            <h2 className="text-lg font-semibold">{confirmAction === "publish" ? "Publish ready changes?" : "Rebuild the live site?"}</h2>
+            {confirmAction === "publish" ? (
+              queue.ready.length === 0 ? (
+                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">Nothing is marked ready. Publishing now will not change the live site.</p>
+              ) : (
+                <div className="mt-3">
+                  <p className="text-sm leading-relaxed text-muted-foreground">These ready items will go to the live site. Drafts stay hidden. The public page can take a few minutes to update.</p>
+                  <ul className="mt-3 max-h-48 space-y-1 overflow-auto text-sm">
+                    {queue.ready.map((row) => (
+                      <li key={`${row.id}-${row.label}`}>{row.label}</li>
+                    ))}
+                  </ul>
+                </div>
+              )
+            ) : (
+              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                Rebuild does not publish drafts or new edits. It only asks the live site to rebuild from content that is already published. Use it if a publish finished but the public page still looks old.
+              </p>
+            )}
+            <div className="mt-5 flex justify-end gap-2">
+              <Button type="button" size="sm" variant="outline" onClick={() => setConfirmAction(null)}>Cancel</Button>
+              {confirmAction === "publish" ? (
+                <Button
+                  type="button"
+                  size="sm"
+                  className="is-on"
+                  disabled={publishing || queue.ready.length === 0}
+                  onClick={() => {
+                    setConfirmAction(null);
+                    submitIntent("publish");
+                  }}
+                >
+                  Publish ready
+                </Button>
+              ) : (
+                <Button
+                  type="button"
+                  size="sm"
+                  className="is-on"
+                  disabled={rebuilding}
+                  onClick={async () => {
+                    setConfirmAction(null);
+                    setRebuilding(true);
+                    try {
+                      setRebuildState(await rebuildStudio());
+                    } finally {
+                      setRebuilding(false);
+                    }
+                  }}
+                >
+                  Rebuild site
+                </Button>
+              )}
+            </div>
           </div>
-        ) : null}
-      </form>
+        </div>
+      ) : null}
       {photoZoom ? (
         <div className="fixed inset-0 z-[80] flex items-center justify-center bg-black/80 p-6" onClick={() => setPhotoZoom(null)}>
           <button type="button" className="studio-danger absolute right-4 top-4" onClick={() => setPhotoZoom(null)}>

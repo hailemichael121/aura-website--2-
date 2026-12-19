@@ -88,8 +88,10 @@ export async function publishStudio(
     }
     const uploads = new Map<string, File>();
     for (const [key, value] of formData.entries()) {
-      if (!key.startsWith("file:") || !(value instanceof File) || value.size === 0) continue;
-      uploads.set(key.slice(5), value);
+      if (!key.startsWith("file:") || typeof value === "string") continue;
+      const upload = value as File;
+      if (typeof upload.arrayBuffer !== "function" || !upload.size) continue;
+      uploads.set(key.slice(5), upload);
     }
     const patch = String(formData.get("workflowPatch") ?? "");
     const [patchKey, patchMode] = patch.split(":");
@@ -104,6 +106,9 @@ export async function publishStudio(
       }
       for (const member of draft.board) {
         if (member.name === itemId) member.workflow = itemMode;
+      }
+      for (const section of draft.sections) {
+        if (section.id === itemId) section.workflow = itemMode;
       }
     }
     const prepared = await preparePublish(draft, uploads);

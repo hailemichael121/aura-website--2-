@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { readFile } from "fs/promises";
-import { getAllBoardMembers, getHelpline, getImpactStats, getSiteCopy } from "@/lib/site-content";
+import { getAllBoardMembers, getHelpline, getImpactStats, getPageSections, getSiteCopy } from "@/lib/site-content";
 import { SITE_PROMOTIONS } from "@/lib/site-campaigns";
 import { parseStudioDraft, type StudioDraft } from "@/lib/studio-content";
 import { canPublishToGitHub, canRebuildSite, readDraftFile } from "@/lib/studio-github";
@@ -24,6 +24,7 @@ async function loadWorkingCopy(): Promise<{ draft: StudioDraft; fromDraft: boole
     helpline: getHelpline(),
     campaigns: SITE_PROMOTIONS,
     board: getAllBoardMembers(),
+    sections: getPageSections(),
     site: getSiteCopy(),
     workflow: {
       hero: "ready",
@@ -33,6 +34,7 @@ async function loadWorkingCopy(): Promise<{ draft: StudioDraft; fromDraft: boole
       helpline: "ready",
       campaigns: "ready",
       board: "ready",
+      sections: "ready",
     },
   };
   try {

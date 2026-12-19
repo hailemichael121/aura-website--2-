@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import ComingSoon from "@/components/coming-soon";
+import PageSections from "@/components/page-sections";
 
 export const metadata: Metadata = {
   title: "FAQ",
@@ -7,5 +8,11 @@ export const metadata: Metadata = {
 };
 
 export default function FaqPage() {
-  return <ComingSoon pageKey="faq" />;
+  return (
+    <>
+      <PageSections page="faq" slot="top" />
+      <ComingSoon pageKey="faq" />
+      <PageSections page="faq" slot="end" />
+    </>
+  );
 }

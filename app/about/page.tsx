@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import AboutPageContent from "@/components/about-page-content";
+import PageSections from "@/components/page-sections";
 import { SITE_URL } from "@/lib/site-contact";
 
 export const metadata: Metadata = {
@@ -18,5 +19,11 @@ export const metadata: Metadata = {
 };
 
 export default function AboutPage() {
-  return <AboutPageContent />;
+  return (
+    <>
+      <PageSections page="about" slot="top" />
+      <AboutPageContent />
+      <PageSections page="about" slot="end" />
+    </>
+  );
 }

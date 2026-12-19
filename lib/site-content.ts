@@ -1,3 +1,4 @@
+import { getPageSections } from "@/lib/page-sections";
 import impactJson from "@/content/impact.json";
 import helplineJson from "@/content/helpline.json";
 import boardJson from "@/content/board.json";
@@ -56,4 +57,4 @@ export function getSitePromotions(): SitePromotion[] {
   return SITE_PROMOTIONS;
 }
 
-export { getActiveCampaign, getActivePromotions };
+export { getActiveCampaign, getActivePromotions, getPageSections };

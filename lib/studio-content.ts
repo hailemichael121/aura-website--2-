@@ -7,9 +7,10 @@ import {
   type SiteCopy,
 } from "@/lib/site-content";
 
-export type BlockKey = "hero" | "footer" | "about" | "impact" | "helpline" | "campaigns" | "board";
+export type BlockKey = "hero" | "footer" | "about" | "impact" | "helpline" | "campaigns" | "board" | "sections";
 export type Workflow = "draft" | "ready";
 import type { PromotionKind, SitePromotion } from "@/lib/site-campaigns";
+import { getPageSections, type PageSection, type PageId, type SectionKind, type SectionSlot } from "@/lib/page-sections";
 
 const MAX_IMAGE_BYTES = 4 * 1024 * 1024;
 
@@ -18,6 +19,7 @@ export type StudioDraft = {
   helpline: Helpline;
   campaigns: SitePromotion[];
   board: BoardMember[];
+  sections: PageSection[];
   site: SiteCopy;
   workflow: Record<BlockKey, Workflow>;
 };
@@ -68,9 +70,9 @@ export function assertWritablePath(path: string): void {
   if (path.includes("..") || path.includes("\\") || path.startsWith("/")) {
     throw new Error("That file location is not allowed.");
   }
-  const contentOk = /^content\/(impact|helpline|campaigns|board|site-copy|studio-draft)\.json$/.test(path);
+  const contentOk = /^content\/(impact|helpline|campaigns|board|site-copy|page-sections|studio-draft)\.json$/.test(path);
   const imageOk =
-    /^public\/images\/(campaigns|hero)\/[a-z0-9][a-z0-9._/-]{0,100}\.(jpe?g|png|webp)$/.test(path) ||
+    /^public\/images\/(campaigns|hero|sections)\/[a-z0-9][a-z0-9._/-]{0,100}\.(jpe?g|png|webp)$/.test(path) ||
     /^public\/videos\/hero\/[a-z0-9][a-z0-9._-]{0,80}\.mp4$/.test(path);
   if (!contentOk && !imageOk) {
     throw new Error("That file location is not allowed.");
@@ -233,6 +235,48 @@ export function parseStudioDraft(raw: unknown): StudioDraft {
     return member;
   });
 
+  const pageIds = new Set(["home", "about", "programs", "community", "resources", "get-involved", "contact", "blog", "faq", "get-help", "join-us"]);
+  const slots = new Set(["after-hero", "after-impact", "top", "end"]);
+  const kinds = new Set(["statement", "cards", "quote", "cta", "split", "steps", "banner"]);
+  const sectionSource = Array.isArray(raw.sections) ? raw.sections : getPageSections();
+  if (sectionSource.length > 40) throw new Error("There are too many page sections.");
+  const sections: PageSection[] = sectionSource.map((item, index) => {
+    if (!isRecord(item)) throw new Error("A page section is incomplete.");
+    const place = `Section ${index + 1}`;
+    const id = typeof item.id === "string" && /^[a-z0-9][a-z0-9-]{0,78}$/.test(item.id) ? item.id : `section-${index + 1}`;
+    const page = pageIds.has(String(item.page)) ? (item.page as PageId) : "home";
+    const slot = slots.has(String(item.slot)) ? (item.slot as SectionSlot) : "end";
+    const kind = kinds.has(String(item.kind)) ? (item.kind as SectionKind) : "statement";
+    const items = Array.isArray(item.items)
+      ? item.items.slice(0, 6).map((row, itemIndex) => {
+          if (!isRecord(row)) throw new Error(`${place} card ${itemIndex + 1} is incomplete.`);
+          return {
+            title: cleanText(row.title ?? "", 80, `${place} card title`),
+            text: cleanText(row.text ?? "", 240, `${place} card text`),
+          };
+        })
+      : [];
+    const image = typeof item.image === "string" ? item.image.trim() : "";
+    if (image && !image.startsWith("/images/")) {
+      throw new Error(`${place} picture must stay in the site images folder.`);
+    }
+    return {
+      id,
+      page,
+      slot,
+      kind,
+      workflow: item.workflow === "draft" ? "draft" : "ready",
+      enabled: item.enabled !== false,
+      eyebrow: cleanText(item.eyebrow ?? "", 80, `${place} eyebrow`),
+      title: cleanText(item.title ?? "", 140, `${place} title`) || "Untitled section",
+      body: cleanText(item.body ?? "", 800, `${place} text`),
+      buttonLabel: cleanText(item.buttonLabel ?? "", 40, `${place} button`),
+      buttonHref: cleanText(item.buttonHref ?? "", 200, `${place} link`),
+      image,
+      items,
+    };
+  });
+
   const publishedCopy = getSiteCopy();
   const heroIn = isRecord(raw.site) && isRecord(raw.site.hero) ? raw.site.hero : {};
   const aboutIn = isRecord(raw.site) && isRecord(raw.site.about) ? raw.site.about : {};
@@ -268,12 +312,12 @@ export function parseStudioDraft(raw: unknown): StudioDraft {
       }
     : publishedCopy;
   const workflowSource = isRecord(raw.workflow) ? raw.workflow : {};
-  const keys: BlockKey[] = ["hero", "footer", "about", "impact", "helpline", "campaigns", "board"];
+  const keys: BlockKey[] = ["hero", "footer", "about", "impact", "helpline", "campaigns", "board", "sections"];
   const workflow = Object.fromEntries(
     keys.map((key) => [key, workflowSource[key] === "draft" ? "draft" : "ready"]),
   ) as Record<BlockKey, Workflow>;
 
-  return { impact, helpline: { label, number }, campaigns, board, site: site as SiteCopy, workflow };
+  return { impact, helpline: { label, number }, campaigns, board, sections, site: site as SiteCopy, workflow };
 }
 
 export async function preparePublish(
@@ -327,12 +371,33 @@ export async function preparePublish(
     writes.push({ path: gitPath, bytes });
   }
 
+  for (const slide of draft.site?.hero?.slides ?? []) {
+    if (!slide.src) {
+      throw new Error("A hero slide is missing its picture or video. Choose the file, then save again.");
+    }
+  }
+
   const impactPath = "content/impact.json";
   const helplinePath = "content/helpline.json";
   const campaignsPath = "content/campaigns.json";
   const boardPath = "content/board.json";
   const copyPath = "content/site-copy.json";
-  for (const path of [impactPath, helplinePath, campaignsPath, boardPath, copyPath]) assertWritablePath(path);
+  const sectionsPath = "content/page-sections.json";
+  for (const path of [impactPath, helplinePath, campaignsPath, boardPath, copyPath, sectionsPath]) assertWritablePath(path);
+
+  for (const section of draft.sections) {
+    const file = files.get(`section:${section.id}`);
+    if (!file || file.size === 0) continue;
+    if (file.size > MAX_IMAGE_BYTES) throw new Error("A section picture is larger than 4 MB.");
+    const bytes = Buffer.from(await file.arrayBuffer());
+    const kind = imageKind(bytes);
+    if (!kind) throw new Error("Section pictures must be a JPEG, PNG, or WebP.");
+    const filename = `${section.id.slice(0, 40)}-${Date.now().toString(36)}.${kind}`;
+    const gitPath = `public/images/sections/${filename}`;
+    assertWritablePath(gitPath);
+    section.image = `/images/sections/${filename}`;
+    writes.push({ path: gitPath, bytes });
+  }
 
   writes.push(
     {
@@ -354,6 +419,10 @@ export async function preparePublish(
     {
       path: copyPath,
       bytes: Buffer.from(`${JSON.stringify(draft.site, null, 2)}\n`),
+    },
+    {
+      path: sectionsPath,
+      bytes: Buffer.from(`${JSON.stringify({ sections: draft.sections }, null, 2)}\n`),
     },
   );
 

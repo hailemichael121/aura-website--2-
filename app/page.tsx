@@ -7,6 +7,7 @@ import {
 } from "lucide-react";
 import HeroSection from "@/components/hero-section";
 import HomeActivitySection from "@/components/home-activity-section";
+import PageSections from "@/components/page-sections";
 import ImpactCounters from "@/components/impact-counters";
 import { getActivePromotions } from "@/lib/site-campaigns";
 
@@ -35,8 +36,10 @@ export default function HomePage() {
   return (
     <div className="bg-background text-foreground">
       <HeroSection />
+      <PageSections page="home" slot="after-hero" />
 
       <ImpactCounters />
+      <PageSections page="home" slot="after-impact" />
 
       <section className="mx-auto max-w-6xl px-4 py-16 md:px-6 lg:px-8">
         <h2 className="text-2xl font-semibold md:text-3xl">How AURA supports wellness</h2>
@@ -98,6 +101,7 @@ export default function HomePage() {
           </Link>
         </div>
       </section>
+      <PageSections page="home" slot="end" />
     </div>
   );
 }
