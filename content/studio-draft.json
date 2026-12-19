@@ -1,0 +1,376 @@
+{
+  "impact": [
+    {
+      "value": 1500,
+      "suffix": "+",
+      "label": "People Connected across networks"
+    },
+    {
+      "value": 200,
+      "suffix": "",
+      "label": "Individuals Supported directly"
+    },
+    {
+      "value": 100,
+      "suffix": "+",
+      "label": "Support Group Sessions"
+    }
+  ],
+  "helpline": {
+    "label": "National Toll-free helpline",
+    "number": "8335"
+  },
+  "campaigns": [
+    {
+      "id": "suicide-prevention-awareness-month-2026",
+      "kind": "campaign",
+      "status": "live",
+      "enabled": true,
+      "workflow": "ready",
+      "title": "Suicide Prevention Awareness Month",
+      "description": "September campaign with AURA — awareness ribbon, Amharic outreach, and a call to change the narrative on suicide across Ethiopian communities.",
+      "image": "/images/campaigns/campaign-suicide-prevention-awareness-month.jpg",
+      "imageAlt": "AURA September Suicide Prevention Awareness Month banner with awareness ribbon",
+      "popup": true,
+      "href": "/campaign",
+      "startsAt": "2026-09-01",
+      "endsAt": "2026-09-30"
+    },
+    {
+      "id": "monday-reminder-pause",
+      "kind": "campaign",
+      "status": "live",
+      "enabled": true,
+      "workflow": "ready",
+      "title": "Monday Reminder",
+      "description": "A gentle weekly reminder: you are allowed to pause without feeling guilty. Part of AURA’s Mental Wellness for All message.",
+      "image": "/images/campaigns/campaign-monday-reminder-pause.jpg",
+      "imageAlt": "AURA Monday Reminder campaign — Mental Wellness for All tagline",
+      "href": "/campaign"
+    },
+    {
+      "id": "volunteers-mental-health-action-lab-2026",
+      "kind": "campaign",
+      "status": "live",
+      "enabled": true,
+      "workflow": "ready",
+      "title": "Call for Volunteers — Mental Health Action Lab",
+      "description": "Volunteers needed for the National Mental Health Action Lab this October at Kuriftu Resort, Entoto. Apply by September 9, 2026.",
+      "image": "/images/campaigns/campaign-volunteers-mental-health-action-lab.jpg",
+      "imageAlt": "AURA call for volunteers for the National Mental Health Action Lab",
+      "href": "/campaign",
+      "startsAt": "2026-09-01",
+      "endsAt": "2026-10-31"
+    },
+    {
+      "id": "family-time-hidden-weight-sep-4-2026",
+      "kind": "event",
+      "status": "live",
+      "enabled": true,
+      "workflow": "ready",
+      "title": "Family Time — The Hidden Weight of Carrying Everything Alone",
+      "description": "AURA Family Time session on September 4, 2026 at 9:00 PM (3:00 ምሽት), moderated by Sosina Adane. Join on Telegram @AURA_MHP.",
+      "image": "/images/campaigns/event-family-time-hidden-weight-sep-4-2026.jpg",
+      "imageAlt": "AURA Family Time event poster with moderator Sosina Adane, September 4 2026",
+      "href": "/programs",
+      "startsAt": "2026-09-04",
+      "endsAt": "2026-09-04"
+    },
+    {
+      "id": "virtual-changing-suicide-narrative-sept-6-2026",
+      "kind": "event",
+      "status": "live",
+      "enabled": true,
+      "workflow": "ready",
+      "title": "Virtual Event — Changing the Narrative on Suicide",
+      "description": "Live on Google Meet, September 6, 2026 at 7:00 PM EAT. Panel discussion on changing the narrative on suicide.",
+      "image": "/images/campaigns/event-virtual-changing-suicide-narrative-sept-6-2026.jpg",
+      "imageAlt": "Virtual event poster — Changing the Narrative on Suicide",
+      "href": "/programs",
+      "startsAt": "2026-09-06",
+      "endsAt": "2026-09-06"
+    },
+    {
+      "id": "virtual-suicide-narrative-register",
+      "kind": "event",
+      "status": "live",
+      "enabled": true,
+      "workflow": "ready",
+      "title": "Register — Changing the Narrative on Suicide",
+      "description": "Registration for the September 6 virtual event with AURA. Live on Google Meet, 7:00 PM EAT.",
+      "image": "/images/campaigns/event-virtual-suicide-narrative-register.jpg",
+      "imageAlt": "Register now banner for the virtual event Changing the Narrative on Suicide",
+      "href": "/programs",
+      "startsAt": "2026-09-01",
+      "endsAt": "2026-09-06"
+    }
+  ],
+  "board": [
+    {
+      "name": "Prof. Mubarek Abera Mengistie",
+      "role": "Board Chairman",
+      "bio": "Full Professor of Mental Health and Nutrition with over 15 years of experience in academia, health system leadership, and international research collaborations. Lead consultant for national strategic initiatives (UNICEF/MoH) and widely published author. He provides overall board stewardship, focusing on institutional strategy, academic alignment, research integrity, and senior advisory leadership.",
+      "photo": "/images/team/member-3.webp",
+      "status": "active",
+      "workflow": "ready",
+      "photoAspect": "portrait"
+    },
+    {
+      "name": "Ms. Rediet Dadi Tafa",
+      "role": "Vice Chair",
+      "bio": "Senior Psychologist, Training Director, and Psychotherapist with over 5 years of experience leading nationwide personal development and psychological training initiatives. She leverages her background in trauma-focused therapy and capacity building to ensure our initiatives deliver measurable behavioral change and community impact.",
+      "photo": "/images/team/architecture/rediet-dadi.webp",
+      "status": "active",
+      "workflow": "ready"
+    },
+    {
+      "name": "Asst. Prof. Anteneh Fikrie Tekola",
+      "role": "Board Secretary",
+      "bio": "Assistant Professor of Public Health, Director of Research & International Partnerships at Bule Hora University, external PhD candidate (Maastricht University), and PLoS ONE editor. He ensures our public health and research methodologies are ethically sound, rigorous, and positioned for international institutional partnerships.",
+      "photo": "/images/team/architecture/anteneh-tekola.webp",
+      "status": "active",
+      "workflow": "ready"
+    },
+    {
+      "name": "Dr. Tamrat Tefera Ali",
+      "role": "Board Member",
+      "bio": "Assistant professor of Psychiatry, Certified Psychotherapist (Toronto University), and specialist in child and adolescent mental health. He provides strategic guidance to ensure all therapeutic, training, and community outreach programs meet high clinical standards.",
+      "photo": "/images/team/architecture/tamrat-tefera.webp",
+      "status": "active",
+      "workflow": "ready"
+    },
+    {
+      "name": "Ms. Ruth Tesfaye Tegen",
+      "role": "Board Member",
+      "bio": "Dedicated advocate for youth empowerment and community-driven social initiatives. She focuses on creating inclusive, accessible spaces that empower young people to lead mental health advocacy efforts.",
+      "photo": "/images/team/architecture/ruth-tegen.webp",
+      "status": "active",
+      "workflow": "ready"
+    }
+  ],
+  "site": {
+    "hero": {
+      "eyebrow": "This is yihun testing it",
+      "headline": "Mental Wellbeing for All!",
+      "body": "AURA creates safe spaces for open conversation, recovery support, and mental wellness awareness across Ethiopian communities. We break stigma and foster healing through peer circles, public dialogues, and community care.",
+      "buttons": [
+        {
+          "label": "Resources",
+          "href": "/resources"
+        },
+        {
+          "label": "Upcoming Events",
+          "href": "/programs"
+        },
+        {
+          "label": "Join the Community",
+          "href": "https://t.me/AURA_MHP"
+        }
+      ],
+      "slides": [
+        {
+          "id": "founder-dialogue-session",
+          "type": "image",
+          "src": "/images/hero/community-dialogue-7.webp",
+          "alt": "Dr. Rediet Feleke leading an AURA community mental health dialogue session"
+        },
+        {
+          "id": "community-dialogue-2",
+          "type": "image",
+          "src": "/images/hero/community-dialogue-2.webp",
+          "alt": "Community dialogue and peer listening session in Addis Ababa"
+        },
+        {
+          "id": "community-dialogue-4",
+          "type": "image",
+          "src": "/images/hero/community-dialogue-4.webp",
+          "alt": "AURA community workshop and group participation"
+        },
+        {
+          "id": "community-care-5",
+          "type": "video",
+          "src": "/videos/hero/community-care-5.mp4",
+          "poster": "/images/hero/posters/community-care-5.webp",
+          "alt": "Community members moving together outdoors"
+        },
+        {
+          "id": "community-dialogue-3",
+          "type": "image",
+          "src": "/images/hero/community-dialogue-3.webp",
+          "alt": "Community members sitting together in supportive connection"
+        },
+        {
+          "id": "community-dialogue-6",
+          "type": "image",
+          "src": "/images/hero/community-dialogue-6.webp",
+          "alt": "Engaged participants in mental wellness training"
+        }
+      ]
+    },
+    "programs": {
+      "categories": [
+        {
+          "id": "family-time",
+          "label": "Weekly Family Time"
+        },
+        {
+          "id": "virtual-trainings",
+          "label": "Virtual trainings"
+        },
+        {
+          "id": "in-person-trainings",
+          "label": "In-person trainings"
+        },
+        {
+          "id": "community-workshops",
+          "label": "Community workshops"
+        }
+      ]
+    },
+    "nav": {
+      "brand": "AURA",
+      "links": [
+        {
+          "label": "Home",
+          "href": "/"
+        },
+        {
+          "label": "About Us",
+          "href": "/about"
+        },
+        {
+          "label": "Program and Event",
+          "href": "/programs"
+        },
+        {
+          "label": "Community",
+          "href": "/community"
+        },
+        {
+          "label": "Resources",
+          "href": "/resources"
+        },
+        {
+          "label": "Get Involved",
+          "href": "/get-involved"
+        },
+        {
+          "label": "Contact Us",
+          "href": "/contact"
+        }
+      ]
+    },
+    "footer": {
+      "brand": "AURA",
+      "tagline": "Alliance for Understanding Recovery & Awareness",
+      "blurb": "Registered Ethiopian Civil Society Organization (CSO) under Proclamation No. 1113/2011. We create safe spaces for open conversation, stigma reduction, and accessible mental health support.",
+      "contactButton": "Contact Us",
+      "helpButton": "Get Help",
+      "quickTitle": "Quick Links",
+      "links": [
+        {
+          "label": "About",
+          "href": "/about"
+        },
+        {
+          "label": "Become a Member",
+          "href": "/get-involved#membership"
+        },
+        {
+          "label": "Blog",
+          "href": "/blog"
+        },
+        {
+          "label": "Fund Us",
+          "href": "/get-involved"
+        },
+        {
+          "label": "FAQ",
+          "href": "/faq"
+        }
+      ],
+      "contactTitle": "Contact Info",
+      "email": "info@auramentalhealth.org",
+      "linkedinLabel": "AURA on LinkedIn",
+      "linkedinUrl": "https://www.linkedin.com/company/auraethiopia/",
+      "telegramLabel": "@AURA_MHP",
+      "telegramUrl": "https://t.me/AURA_MHP",
+      "instagramLabel": "AURA on Instagram",
+      "instagramUrl": "https://www.instagram.com/red8_fe",
+      "newsletterTitle": "Newsletter",
+      "newsletterBody": "Subscribe to our newsletter. We value your privacy and will never send irrelevant information.",
+      "copyright": "Alliance for Understanding Recovery & Awareness (AURA). All Rights Reserved."
+    },
+    "about": {
+      "kicker": "About us",
+      "title": "Mission, vision, and values",
+      "intro": "Alliance for Understanding Recovery & Awareness — a registered Ethiopian Civil Society Organization.",
+      "mission": "To create accessible, culturally attuned safe spaces for mental health support and stigma reduction by empowering youth, leveraging digital innovation, and driving multi-stakeholder action.",
+      "vision": "A society where mental wellness is understood, valued, protected, and accessible to all—free from stigma and exclusion.",
+      "valuesTitle": "Core values",
+      "values": [
+        {
+          "title": "Empathy & respect",
+          "text": "Compassionate, stigma-free care."
+        },
+        {
+          "title": "Inclusivity & accessibility",
+          "text": "Equitable outreach for all."
+        },
+        {
+          "title": "Integrity & transparency",
+          "text": "Ethical and accountable governance."
+        },
+        {
+          "title": "Community-centered care",
+          "text": "Safe spaces and peer resilience."
+        },
+        {
+          "title": "Strategic collaboration",
+          "text": "Partnerships for systemic impact."
+        }
+      ],
+      "governanceTitle": "Governance & legal compliance",
+      "governanceNote": "Proclamation No. 1113/2011",
+      "governanceBody": "AURA (Alliance for Understanding Recovery & Awareness) is officially registered as an Ethiopian Civil Society Organization (CSO) under Proclamation No. 1113/2011. We adhere to national governance regulations and international non-profit best practices to ensure full operational transparency and impact accountability.",
+      "leadershipTitle": "Our leadership & governance",
+      "leadershipIntro": "Guided by vision, grounded in accountability, and driven by community impact.",
+      "boardTitle": "Board Members",
+      "connectTitle": "Connect with AURA",
+      "connectBody": "Reach the team at",
+      "connectPrimary": "Get involved",
+      "connectSecondary": "Contact us",
+      "leadership": [
+        {
+          "name": "Rediet Feleke",
+          "role": "Founder & Executive Director",
+          "photo": "/images/team/architecture/rediet-feleke.webp",
+          "bio": "Rediet Feleke is the Founder and Executive Director of AURA. As the primary visionary behind the initiative, she directs organizational strategy, cross-sector partnerships, and community program execution to advance accessible, stigma-free mental health support across Ethiopian communities."
+        }
+      ],
+      "coFounders": [
+        {
+          "name": "Simret Gashaw",
+          "role": "Co-Founder",
+          "photo": "/images/team/architecture/simret-gashaw.webp",
+          "bio": "Simret Gashaw is a Co-Founder of AURA, driving strategic outreach, community engagement, and program development. She plays a key role in shaping AURA's foundational mission, expanding support networks, and fostering safe, inclusive spaces for mental health awareness."
+        },
+        {
+          "name": "Meseret Gossa",
+          "role": "Co-Founder",
+          "photo": "/images/team/architecture/meseret-gossa.webp",
+          "bio": "Meseret Gossa is a Co-Founder of AURA, contributing to organizational vision, initiative design, and stakeholder collaboration. She works closely with the founding team to build sustainable pathways for mental health advocacy and community recovery."
+        }
+      ]
+    }
+  },
+  "workflow": {
+    "hero": "ready",
+    "footer": "ready",
+    "about": "ready",
+    "impact": "ready",
+    "helpline": "ready",
+    "campaigns": "ready",
+    "board": "ready"
+  }
+}
