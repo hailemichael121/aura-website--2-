@@ -1,40 +1,60 @@
 {
   "hero": {
-    "eyebrow": "Alliance for Understanding Recovery & Awareness",
+    "eyebrow": "This is yihun testing it",
     "headline": "Mental Wellbeing for All!",
     "body": "AURA creates safe spaces for open conversation, recovery support, and mental wellness awareness across Ethiopian communities. We break stigma and foster healing through peer circles, public dialogues, and community care.",
     "buttons": [
-      { "label": "Resources", "href": "/resources" },
-      { "label": "Upcoming Events", "href": "/programs" },
-      { "label": "Join the Community", "href": "https://t.me/AURA_MHP" }
+      {
+        "label": "Resources",
+        "href": "/resources"
+      },
+      {
+        "label": "Upcoming Events",
+        "href": "/programs"
+      },
+      {
+        "label": "Join the Community",
+        "href": "https://t.me/AURA_MHP"
+      }
     ],
     "slides": [
-      { "id": "founder-dialogue-session", "type": "image", "src": "/images/hero/community-dialogue-7.webp", "alt": "Dr. Rediet Feleke leading an AURA community mental health dialogue session" },
-      { "id": "community-dialogue-2", "type": "image", "src": "/images/hero/community-dialogue-2.webp", "alt": "Community dialogue and peer listening session in Addis Ababa" },
-      { "id": "community-dialogue-4", "type": "image", "src": "/images/hero/community-dialogue-4.webp", "alt": "AURA community workshop and group participation" },
-      { "id": "community-care-5", "type": "video", "src": "/videos/hero/community-care-5.mp4", "poster": "/images/hero/posters/community-care-5.webp", "alt": "Community members moving together outdoors" },
-      { "id": "community-dialogue-3", "type": "image", "src": "/images/hero/community-dialogue-3.webp", "alt": "Community members sitting together in supportive connection" },
-      { "id": "community-dialogue-6", "type": "image", "src": "/images/hero/community-dialogue-6.webp", "alt": "Engaged participants in mental wellness training" }
-    ]
-  },
-  "programs": {
-    "categories": [
-      { "id": "family-time", "label": "Weekly Family Time" },
-      { "id": "virtual-trainings", "label": "Virtual trainings" },
-      { "id": "in-person-trainings", "label": "In-person trainings" },
-      { "id": "community-workshops", "label": "Community workshops" }
-    ]
-  },
-  "nav": {
-    "brand": "AURA",
-    "links": [
-      { "label": "Home", "href": "/" },
-      { "label": "About Us", "href": "/about" },
-      { "label": "Program and Event", "href": "/programs" },
-      { "label": "Community", "href": "/community" },
-      { "label": "Resources", "href": "/resources" },
-      { "label": "Get Involved", "href": "/get-involved" },
-      { "label": "Contact Us", "href": "/contact" }
+      {
+        "id": "founder-dialogue-session",
+        "type": "image",
+        "src": "/images/hero/community-dialogue-7.webp",
+        "alt": "Dr. Rediet Feleke leading an AURA community mental health dialogue session"
+      },
+      {
+        "id": "community-dialogue-2",
+        "type": "image",
+        "src": "/images/hero/community-dialogue-2.webp",
+        "alt": "Community dialogue and peer listening session in Addis Ababa"
+      },
+      {
+        "id": "community-dialogue-4",
+        "type": "image",
+        "src": "/images/hero/community-dialogue-4.webp",
+        "alt": "AURA community workshop and group participation"
+      },
+      {
+        "id": "community-care-5",
+        "type": "video",
+        "src": "/videos/hero/community-care-5.mp4",
+        "poster": "/images/hero/posters/community-care-5.webp",
+        "alt": "Community members moving together outdoors"
+      },
+      {
+        "id": "community-dialogue-3",
+        "type": "image",
+        "src": "/images/hero/community-dialogue-3.webp",
+        "alt": "Community members sitting together in supportive connection"
+      },
+      {
+        "id": "community-dialogue-6",
+        "type": "image",
+        "src": "/images/hero/community-dialogue-6.webp",
+        "alt": "Engaged participants in mental wellness training"
+      }
     ]
   },
   "footer": {
@@ -45,11 +65,26 @@
     "helpButton": "Get Help",
     "quickTitle": "Quick Links",
     "links": [
-      { "label": "About", "href": "/about" },
-      { "label": "Become a Member", "href": "/get-involved#membership" },
-      { "label": "Blog", "href": "/blog" },
-      { "label": "Fund Us", "href": "/get-involved" },
-      { "label": "FAQ", "href": "/faq" }
+      {
+        "label": "About",
+        "href": "/about"
+      },
+      {
+        "label": "Become a Member",
+        "href": "/get-involved#membership"
+      },
+      {
+        "label": "Blog",
+        "href": "/blog"
+      },
+      {
+        "label": "Fund Us",
+        "href": "/get-involved"
+      },
+      {
+        "label": "FAQ",
+        "href": "/faq"
+      }
     ],
     "contactTitle": "Contact Info",
     "email": "info@auramentalhealth.org",
@@ -71,11 +106,26 @@
     "vision": "A society where mental wellness is understood, valued, protected, and accessible to all—free from stigma and exclusion.",
     "valuesTitle": "Core values",
     "values": [
-      { "title": "Empathy & respect", "text": "Compassionate, stigma-free care." },
-      { "title": "Inclusivity & accessibility", "text": "Equitable outreach for all." },
-      { "title": "Integrity & transparency", "text": "Ethical and accountable governance." },
-      { "title": "Community-centered care", "text": "Safe spaces and peer resilience." },
-      { "title": "Strategic collaboration", "text": "Partnerships for systemic impact." }
+      {
+        "title": "Empathy & respect",
+        "text": "Compassionate, stigma-free care."
+      },
+      {
+        "title": "Inclusivity & accessibility",
+        "text": "Equitable outreach for all."
+      },
+      {
+        "title": "Integrity & transparency",
+        "text": "Ethical and accountable governance."
+      },
+      {
+        "title": "Community-centered care",
+        "text": "Safe spaces and peer resilience."
+      },
+      {
+        "title": "Strategic collaboration",
+        "text": "Partnerships for systemic impact."
+      }
     ],
     "governanceTitle": "Governance & legal compliance",
     "governanceNote": "Proclamation No. 1113/2011",
@@ -88,11 +138,79 @@
     "connectPrimary": "Get involved",
     "connectSecondary": "Contact us",
     "leadership": [
-      { "name": "Rediet Feleke", "role": "Founder & Executive Director", "photo": "/images/team/architecture/rediet-feleke.webp", "bio": "Rediet Feleke is the Founder and Executive Director of AURA. As the primary visionary behind the initiative, she directs organizational strategy, cross-sector partnerships, and community program execution to advance accessible, stigma-free mental health support across Ethiopian communities." }
+      {
+        "name": "Rediet Feleke",
+        "role": "Founder & Executive Director",
+        "photo": "/images/team/architecture/rediet-feleke.webp",
+        "bio": "Rediet Feleke is the Founder and Executive Director of AURA. As the primary visionary behind the initiative, she directs organizational strategy, cross-sector partnerships, and community program execution to advance accessible, stigma-free mental health support across Ethiopian communities."
+      }
     ],
     "coFounders": [
-      { "name": "Simret Gashaw", "role": "Co-Founder", "photo": "/images/team/architecture/simret-gashaw.webp", "bio": "Simret Gashaw is a Co-Founder of AURA, driving strategic outreach, community engagement, and program development. She plays a key role in shaping AURA's foundational mission, expanding support networks, and fostering safe, inclusive spaces for mental health awareness." },
-      { "name": "Meseret Gossa", "role": "Co-Founder", "photo": "/images/team/architecture/meseret-gossa.webp", "bio": "Meseret Gossa is a Co-Founder of AURA, contributing to organizational vision, initiative design, and stakeholder collaboration. She works closely with the founding team to build sustainable pathways for mental health advocacy and community recovery." }
+      {
+        "name": "Simret Gashaw",
+        "role": "Co-Founder",
+        "photo": "/images/team/architecture/simret-gashaw.webp",
+        "bio": "Simret Gashaw is a Co-Founder of AURA, driving strategic outreach, community engagement, and program development. She plays a key role in shaping AURA's foundational mission, expanding support networks, and fostering safe, inclusive spaces for mental health awareness."
+      },
+      {
+        "name": "Meseret Gossa",
+        "role": "Co-Founder",
+        "photo": "/images/team/architecture/meseret-gossa.webp",
+        "bio": "Meseret Gossa is a Co-Founder of AURA, contributing to organizational vision, initiative design, and stakeholder collaboration. She works closely with the founding team to build sustainable pathways for mental health advocacy and community recovery."
+      }
+    ]
+  },
+  "nav": {
+    "brand": "AURA",
+    "links": [
+      {
+        "label": "Home",
+        "href": "/"
+      },
+      {
+        "label": "About Us",
+        "href": "/about"
+      },
+      {
+        "label": "Program and Event",
+        "href": "/programs"
+      },
+      {
+        "label": "Community",
+        "href": "/community"
+      },
+      {
+        "label": "Resources",
+        "href": "/resources"
+      },
+      {
+        "label": "Get Involved",
+        "href": "/get-involved"
+      },
+      {
+        "label": "Contact Us",
+        "href": "/contact"
+      }
+    ]
+  },
+  "programs": {
+    "categories": [
+      {
+        "id": "family-time",
+        "label": "Weekly Family Time"
+      },
+      {
+        "id": "virtual-trainings",
+        "label": "Virtual trainings"
+      },
+      {
+        "id": "in-person-trainings",
+        "label": "In-person trainings"
+      },
+      {
+        "id": "community-workshops",
+        "label": "Community workshops"
+      }
     ]
   }
 }
