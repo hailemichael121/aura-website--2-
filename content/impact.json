@@ -1,0 +1,19 @@
+{
+  "stats": [
+    {
+      "value": 1500,
+      "suffix": "+",
+      "label": "People Connected across networks"
+    },
+    {
+      "value": 200,
+      "suffix": "",
+      "label": "Individuals Supported directly"
+    },
+    {
+      "value": 100,
+      "suffix": "+",
+      "label": "Support Group Sessions"
+    }
+  ]
+}

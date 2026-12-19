@@ -1,12 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { getImpactStats } from "@/lib/site-content";
 
-const stats = [
-  { value: 1500, suffix: "+", label: "People Connected across networks" },
-  { value: 200, suffix: "", label: "Individuals Supported directly" },
-  { value: 100, suffix: "+", label: "Support Group Sessions" },
-];
+const stats = getImpactStats();
 
 function easeOutQuint(t: number) {
   return 1 - (1 - t) ** 5;

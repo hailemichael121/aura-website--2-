@@ -11,6 +11,7 @@ import {
 import EmptyFeedState from "@/components/empty-feed-state";
 import PromotionCard from "@/components/promotion-card";
 import { getActivePromotions, type SitePromotion } from "@/lib/site-campaigns";
+import { getSiteCopy } from "@/lib/site-content";
 import { SITE_URL } from "@/lib/site-contact";
 
 export const metadata: Metadata = {
@@ -37,13 +38,13 @@ const programCategories: ProgramCategory[] = [
   {
     id: "family-time",
     icon: Users,
-    label: "Weekly Family Time",
+    label: getSiteCopy().programs.categories[0]?.label || "Weekly Family Time",
     match: (items) => items.filter((item) => item.id.includes("family-time")),
   },
   {
     id: "virtual-trainings",
     icon: Laptop,
-    label: "Virtual trainings",
+    label: getSiteCopy().programs.categories[1]?.label || "Virtual trainings",
     match: (items) =>
       items.filter(
         (item) =>
@@ -54,24 +55,24 @@ const programCategories: ProgramCategory[] = [
   {
     id: "in-person-trainings",
     icon: GraduationCap,
-    label: "In-person trainings",
+    label: getSiteCopy().programs.categories[2]?.label || "In-person trainings",
     match: () => [],
   },
   {
     id: "community-workshops",
     icon: UsersRound,
-    label: "Community workshops",
+    label: getSiteCopy().programs.categories[3]?.label || "Community workshops",
     match: () => [],
   },
 ];
 
 const programLinks = [
-  { icon: Users, label: "Weekly Family Time", href: "#family-time" },
-  { icon: Laptop, label: "Virtual trainings", href: "#virtual-trainings" },
+  { icon: Users, label: getSiteCopy().programs.categories[0]?.label || "Weekly Family Time", href: "#family-time" },
+  { icon: Laptop, label: getSiteCopy().programs.categories[1]?.label || "Virtual trainings", href: "#virtual-trainings" },
   { icon: Megaphone, label: "Campaign", href: "/campaign" },
-  { icon: GraduationCap, label: "In-person trainings", href: "#in-person-trainings" },
+  { icon: GraduationCap, label: getSiteCopy().programs.categories[2]?.label || "In-person trainings", href: "#in-person-trainings" },
   { icon: CalendarDays, label: "Events", href: "#events" },
-  { icon: UsersRound, label: "Community workshops", href: "#community-workshops" },
+  { icon: UsersRound, label: getSiteCopy().programs.categories[3]?.label || "Community workshops", href: "#community-workshops" },
 ] as const;
 
 function CategorySection({

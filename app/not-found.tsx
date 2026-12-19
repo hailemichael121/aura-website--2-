@@ -2,8 +2,10 @@ import { Button } from "@/components/ui/button";
 import { Home, Heart } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import { getHelpline } from "@/lib/site-content";
 
 export default function NotFound() {
+  const helpline = getHelpline();
   return (
     <div className="min-h-screen bg-background flex items-center justify-center p-4">
       <div className="max-w-lg w-full text-center">
@@ -39,9 +41,8 @@ export default function NotFound() {
         </div>
 
         <p className="mt-8 text-sm text-muted-foreground">
-          <strong>Need immediate help?</strong> Call our crisis line:{" "}
-          <strong>+251-911-123-456</strong> or Ethiopian Mental Health Hotline:{" "}
-          <strong>922</strong>
+          <strong>Need immediate help?</strong> {helpline.label}:{" "}
+          <strong>{helpline.number}</strong>
         </p>
       </div>
     </div>

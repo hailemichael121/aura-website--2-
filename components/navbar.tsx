@@ -12,6 +12,7 @@ import { useBrandDock } from "@/hooks/use-brand-dock";
 import { AuraHeroLockup } from "@/components/aura-hero-lockup";
 import { TelegramIcon } from "@/components/brand-icons";
 import { cn } from "@/lib/utils";
+import { getSiteCopy } from "@/lib/site-content";
 
 type NavChild = {
   name: string;
@@ -27,7 +28,7 @@ type NavItem = {
   children?: NavChild[];
 };
 
-const navigation: NavItem[] = [
+const navigationSeed: NavItem[] = [
   { name: "Home", href: "/" },
   { name: "About Us", href: "/about" },
   {
@@ -137,6 +138,11 @@ const navigation: NavItem[] = [
   },
   { name: "Contact Us", href: "/contact" },
 ];
+
+const navigation = navigationSeed.map((item, index) => {
+  const link = getSiteCopy().nav.links[index];
+  return link ? { ...item, name: link.label, href: link.href || item.href } : item;
+});
 
 function isActivePath(pathname: string, href: string) {
   if (href === "/") return pathname === "/";

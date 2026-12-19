@@ -13,38 +13,17 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import ScrollReveal from "@/components/scroll-reveal";
+import { getBoardMembers, getSiteCopy } from "@/lib/site-content";
 import { SITE_EMAILS } from "@/lib/site-contact";
 import { cn } from "@/lib/utils";
 
-const introWords = ["Mission,", "vision,", "and", "values"];
-
-const values = [
-  {
-    title: "Empathy & respect",
-    text: "Compassionate, stigma-free care.",
-    icon: Heart,
-  },
-  {
-    title: "Inclusivity & accessibility",
-    text: "Equitable outreach for all.",
-    icon: Users2,
-  },
-  {
-    title: "Integrity & transparency",
-    text: "Ethical and accountable governance.",
-    icon: Scale,
-  },
-  {
-    title: "Community-centered care",
-    text: "Safe spaces and peer resilience.",
-    icon: ShieldCheck,
-  },
-  {
-    title: "Strategic collaboration",
-    text: "Partnerships for systemic impact.",
-    icon: Handshake,
-  },
-];
+const aboutCopy = getSiteCopy().about;
+const introWords = aboutCopy.title.split(" ");
+const valueIcons = [Heart, Users2, Scale, ShieldCheck, Handshake];
+const values = aboutCopy.values.map((value, index) => ({
+  ...value,
+  icon: valueIcons[index] ?? Heart,
+}));
 
 const VALUES_AUTO_MS = 4500;
 const VALUES_PAUSE_MS = 9000;
@@ -192,65 +171,10 @@ type Profile = {
   photoAspect?: "portrait";
 };
 
-const teamPhoto = (name: string) => `/images/team/architecture/${name}.webp`;
+const leadership: Profile[] = aboutCopy.leadership;
+const coFounders: Profile[] = aboutCopy.coFounders;
 
-const leadership: Profile[] = [
-  {
-    name: "Rediet Feleke",
-    role: "Founder & Executive Director",
-    photo: teamPhoto("rediet-feleke"),
-    bio: "Rediet Feleke is the Founder and Executive Director of AURA. As the primary visionary behind the initiative, she directs organizational strategy, cross-sector partnerships, and community program execution to advance accessible, stigma-free mental health support across Ethiopian communities.",
-  },
-];
-
-const coFounders: Profile[] = [
-  {
-    name: "Simret Gashaw",
-    role: "Co-Founder",
-    photo: teamPhoto("simret-gashaw"),
-    bio: "Simret Gashaw is a Co-Founder of AURA, driving strategic outreach, community engagement, and program development. She plays a key role in shaping AURA's foundational mission, expanding support networks, and fostering safe, inclusive spaces for mental health awareness.",
-  },
-  {
-    name: "Meseret Gossa",
-    role: "Co-Founder",
-    photo: teamPhoto("meseret-gossa"),
-    bio: "Meseret Gossa is a Co-Founder of AURA, contributing to organizational vision, initiative design, and stakeholder collaboration. She works closely with the founding team to build sustainable pathways for mental health advocacy and community recovery.",
-  },
-];
-
-const board: Profile[] = [
-  {
-    name: "Prof. Mubarek Abera Mengistie",
-    role: "Board Chairman",
-    photo: "/images/team/member-3.webp",
-    photoAspect: "portrait",
-    bio: "Full Professor of Mental Health and Nutrition with over 15 years of experience in academia, health system leadership, and international research collaborations. Lead consultant for national strategic initiatives (UNICEF/MoH) and widely published author. He provides overall board stewardship, focusing on institutional strategy, academic alignment, research integrity, and senior advisory leadership.",
-  },
-  {
-    name: "Ms. Rediet Dadi Tafa",
-    role: "Vice Chair",
-    photo: teamPhoto("rediet-dadi"),
-    bio: "Senior Psychologist, Training Director, and Psychotherapist with over 5 years of experience leading nationwide personal development and psychological training initiatives. She leverages her background in trauma-focused therapy and capacity building to ensure our initiatives deliver measurable behavioral change and community impact.",
-  },
-  {
-    name: "Asst. Prof. Anteneh Fikrie Tekola",
-    role: "Board Secretary",
-    photo: teamPhoto("anteneh-tekola"),
-    bio: "Assistant Professor of Public Health, Director of Research & International Partnerships at Bule Hora University, external PhD candidate (Maastricht University), and PLoS ONE editor. He ensures our public health and research methodologies are ethically sound, rigorous, and positioned for international institutional partnerships.",
-  },
-  {
-    name: "Dr. Tamrat Tefera Ali",
-    role: "Board Member",
-    photo: teamPhoto("tamrat-tefera"),
-    bio: "Assistant professor of Psychiatry, Certified Psychotherapist (Toronto University), and specialist in child and adolescent mental health. He provides strategic guidance to ensure all therapeutic, training, and community outreach programs meet high clinical standards.",
-  },
-  {
-    name: "Ms. Ruth Tesfaye Tegen",
-    role: "Board Member",
-    photo: teamPhoto("ruth-tegen"),
-    bio: "Dedicated advocate for youth empowerment and community-driven social initiatives. She focuses on creating inclusive, accessible spaces that empower young people to lead mental health advocacy efforts.",
-  },
-];
+const board: Profile[] = getBoardMembers();
 
 function FeaturedProfile({ person, delay = 0 }: { person: Profile; delay?: number }) {
   return (
@@ -359,7 +283,7 @@ export default function AboutPageContent() {
             )}
             style={{ animationDelay: "120ms" }}
           >
-            About us
+            {aboutCopy.kicker}
           </p>
           <h1 className="mt-3 text-3xl font-bold leading-tight text-foreground md:text-4xl">
             {introWords.map((word, index) => (
@@ -382,8 +306,7 @@ export default function AboutPageContent() {
             )}
             style={{ animationDelay: "620ms" }}
           >
-            Alliance for Understanding Recovery &amp; Awareness — a registered
-            Ethiopian Civil Society Organization.
+            {aboutCopy.intro}
           </p>
         </div>
       </section>
@@ -397,10 +320,7 @@ export default function AboutPageContent() {
                   Our mission
                 </h2>
                 <p className="mt-4 text-base font-semibold leading-relaxed text-foreground md:text-xl">
-                  To create accessible, culturally attuned safe spaces for mental
-                  health support and stigma reduction by empowering youth,
-                  leveraging digital innovation, and driving multi-stakeholder
-                  action.
+                  {aboutCopy.mission}
                 </p>
               </div>
               <div>
@@ -408,8 +328,7 @@ export default function AboutPageContent() {
                   Our vision
                 </h2>
                 <p className="mt-4 text-base font-semibold leading-relaxed text-foreground md:text-xl">
-                  A society where mental wellness is understood, valued, protected,
-                  and accessible to all—free from stigma and exclusion.
+                  {aboutCopy.vision}
                 </p>
               </div>
             </div>
@@ -421,7 +340,7 @@ export default function AboutPageContent() {
         <div className="mx-auto max-w-[1200px] px-4 py-10 md:px-6 md:py-14 lg:px-8">
           <ScrollReveal>
             <h2 className="text-xl font-bold text-foreground md:text-2xl">
-              Core values
+              {aboutCopy.valuesTitle}
             </h2>
           </ScrollReveal>
           <div className="mt-6">
@@ -441,19 +360,15 @@ export default function AboutPageContent() {
                 />
                 <div>
                   <h2 className="text-xl font-bold text-foreground md:text-2xl">
-                    Governance &amp; legal compliance
+                    {aboutCopy.governanceTitle}
                   </h2>
                   <p className="mt-1 text-sm text-muted-foreground">
-                    Proclamation No. 1113/2011
+                    {aboutCopy.governanceNote}
                   </p>
                 </div>
               </div>
               <p className="mt-6 max-w-3xl leading-relaxed text-muted-foreground">
-                AURA (Alliance for Understanding Recovery &amp; Awareness) is
-                officially registered as an Ethiopian Civil Society Organization
-                (CSO) under Proclamation No. 1113/2011. We adhere to national
-                governance regulations and international non-profit best practices
-                to ensure full operational transparency and impact accountability.
+                {aboutCopy.governanceBody}
               </p>
             </div>
           </ScrollReveal>
@@ -464,11 +379,10 @@ export default function AboutPageContent() {
         <div className="mx-auto max-w-[1200px] px-4 py-14 md:px-6 md:py-16 lg:px-8">
           <ScrollReveal>
             <h2 className="text-xl font-bold text-foreground md:text-2xl">
-              Our leadership &amp; governance
+              {aboutCopy.leadershipTitle}
             </h2>
             <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground md:text-base">
-              Guided by vision, grounded in accountability, and driven by community
-              impact.
+              {aboutCopy.leadershipIntro}
             </p>
           </ScrollReveal>
           <div className="mt-10 space-y-8 md:space-y-12">
@@ -486,7 +400,7 @@ export default function AboutPageContent() {
         <div className="mx-auto max-w-[1200px] px-4 py-14 md:px-6 md:py-16 lg:px-8">
           <ScrollReveal>
             <h2 className="text-xl font-bold text-foreground md:text-2xl">
-              Board Members
+              {aboutCopy.boardTitle}
             </h2>
           </ScrollReveal>
           <div className="mt-8 space-y-4 md:space-y-0">
@@ -507,10 +421,10 @@ export default function AboutPageContent() {
             <div className="about-outro-panel about-card-hover flex flex-col gap-6 rounded-2xl border border-border p-6 shadow-md md:flex-row md:items-center md:justify-between md:p-8">
               <div>
                 <p className="text-xs font-medium uppercase tracking-[0.12em] text-primary">
-                  Connect with AURA
+                  {aboutCopy.connectTitle}
                 </p>
                 <p className="mt-2 text-base text-foreground md:text-lg">
-                  Reach the team at{" "}
+                  {aboutCopy.connectBody}{" "}
                   <a
                     href={`mailto:${SITE_EMAILS.info}`}
                     className="font-medium text-primary underline-offset-4 hover:underline"
@@ -521,13 +435,13 @@ export default function AboutPageContent() {
               </div>
               <div className="flex flex-wrap gap-4">
                 <Button asChild size="lg" className="rounded-md px-6">
-                  <Link href="/get-involved">Get involved</Link>
+                  <Link href="/get-involved">{aboutCopy.connectPrimary}</Link>
                 </Button>
                 <Link
                   href="/contact"
                   className="inline-flex items-center text-sm text-foreground underline decoration-border underline-offset-4 hover:decoration-foreground"
                 >
-                  Contact us
+                  {aboutCopy.connectSecondary}
                 </Link>
               </div>
             </div>

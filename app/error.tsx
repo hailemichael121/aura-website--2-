@@ -4,6 +4,7 @@ import { useEffect } from "react"
 import { Button } from "@/components/ui/button"
 import { AlertTriangle, RefreshCw, Home } from "lucide-react"
 import Link from "next/link"
+import { getHelpline } from "@/lib/site-content"
 
 export default function Error({
   error,
@@ -15,6 +16,8 @@ export default function Error({
   useEffect(() => {
     console.error(error)
   }, [error])
+
+  const helpline = getHelpline()
 
   return (
     <div className="min-h-screen bg-background flex items-center justify-center p-4">
@@ -45,7 +48,7 @@ export default function Error({
         <p className="mt-6 text-sm text-muted-foreground">
           <strong>Need immediate support?</strong>
           <br />
-          Call our crisis line: <strong>+251-911-123-456</strong>
+          {helpline.label}: <strong>{helpline.number}</strong>
         </p>
       </div>
     </div>

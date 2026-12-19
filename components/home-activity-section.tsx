@@ -141,10 +141,10 @@ export default function HomeActivitySection({
   const tabs: TabConfig[] = useMemo(
     () =>
       [
-        { id: "events", label: "Events", count: events.length },
-        { id: "campaigns", label: "Campaigns", count: campaigns.length },
-        { id: "forum", label: "Forum", count: FORUM_FEED.length },
-        { id: "programs", label: "Programs", count: PROGRAMS_FEED.length },
+        { id: "events" as const, label: "Events", count: events.length },
+        { id: "campaigns" as const, label: "Campaigns", count: campaigns.length },
+        { id: "forum" as const, label: "Forum", count: FORUM_FEED.length },
+        { id: "programs" as const, label: "Programs", count: PROGRAMS_FEED.length },
       ].sort((a, b) => (b.count > 0 ? 1 : 0) - (a.count > 0 ? 1 : 0) || b.count - a.count),
     [events.length, campaigns.length],
   );

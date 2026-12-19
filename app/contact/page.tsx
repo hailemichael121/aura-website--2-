@@ -3,6 +3,7 @@ import { Mail, PhoneCall, ExternalLink, ShieldAlert } from "lucide-react";
 import { TelegramIcon, LinkedInIcon } from "@/components/brand-icons";
 import ContactForm from "@/components/contact-form";
 import { SITE_EMAILS } from "@/lib/site-contact";
+import { getHelpline } from "@/lib/site-content";
 import { SITE_SOCIAL } from "@/lib/site-social";
 import { JsonLd } from "@/components/json-ld";
 
@@ -22,6 +23,7 @@ export const metadata: Metadata = {
 };
 
 export default function ContactPage() {
+  const helpline = getHelpline();
   const contactSchema = {
     "@context": "https://schema.org",
     "@type": "ContactPage",
@@ -159,7 +161,9 @@ export default function ContactPage() {
             <div className="mt-4 rounded-xl border border-destructive/20 bg-background/60 p-3 text-xs">
               <div className="flex items-center gap-2 font-medium text-foreground">
                 <PhoneCall className="h-4 w-4 text-destructive" />
-                <span>National Toll-free helpline: <strong>8335</strong></span>
+                <span>
+                  {helpline.label}: <strong>{helpline.number}</strong>
+                </span>
               </div>
             </div>
           </div>

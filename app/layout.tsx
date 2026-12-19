@@ -2,16 +2,12 @@ import type React from "react";
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
-import Navbar from "@/components/navbar";
-import Footer from "@/components/footer";
-import FloatingTelegram from "@/components/floating-telegram";
-import SiteEntryOverlay from "@/components/site-entry-overlay";
+import SiteChrome from "@/components/site-chrome";
 import { LanguageProvider } from "@/contexts/language-context";
 import { ThemeProvider } from "@/contexts/theme-context";
 import ErrorBoundary from "@/components/error-boundary";
 import { BrandDockProvider } from "@/hooks/use-brand-dock";
 import { OrganizationJsonLd, WebSiteJsonLd } from "@/components/json-ld";
-import ScrollToTop from "@/components/scroll-to-top";
 import { Analytics } from "@vercel/analytics/next";
 
 const poppins = localFont({
@@ -171,16 +167,7 @@ export default function RootLayout({
           <ThemeProvider>
             <LanguageProvider>
               <BrandDockProvider>
-                <ScrollToTop />
-                <div className="flex min-h-screen flex-col">
-                  <Navbar />
-                  <main id="main-content" className="flex-1">
-                    {children}
-                  </main>
-                  <Footer />
-                  <FloatingTelegram />
-                  <SiteEntryOverlay />
-                </div>
+                <SiteChrome>{children}</SiteChrome>
               </BrandDockProvider>
             </LanguageProvider>
           </ThemeProvider>

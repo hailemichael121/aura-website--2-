@@ -1,8 +1,12 @@
+import campaignsJson from "@/content/campaigns.json";
+
 export type PromotionKind = "campaign" | "event";
+export type PromotionStatus = "preparing" | "coming-soon" | "live";
 
 export type SitePromotion = {
   id: string;
   kind: PromotionKind;
+  status?: PromotionStatus;
   enabled: boolean;
   title: string;
   description: string;
@@ -12,93 +16,10 @@ export type SitePromotion = {
   startsAt?: string;
   endsAt?: string;
   popup?: boolean;
+  workflow?: "draft" | "ready";
 };
 
-export const SITE_PROMOTIONS: SitePromotion[] = [
-  {
-    id: "suicide-prevention-awareness-month-2026",
-    kind: "campaign",
-    enabled: true,
-    popup: true,
-    title: "Suicide Prevention Awareness Month",
-    description:
-      "September campaign with AURA — awareness ribbon, Amharic outreach, and a call to change the narrative on suicide across Ethiopian communities.",
-    image: "/images/campaigns/campaign-suicide-prevention-awareness-month.jpg",
-    imageAlt:
-      "AURA September Suicide Prevention Awareness Month banner with awareness ribbon",
-    href: "/campaign",
-    startsAt: "2026-09-01",
-    endsAt: "2026-09-30",
-  },
-  {
-    id: "monday-reminder-pause",
-    kind: "campaign",
-    enabled: true,
-    title: "Monday Reminder",
-    description:
-      "A gentle weekly reminder: you are allowed to pause without feeling guilty. Part of AURA’s Mental Wellness for All message.",
-    image: "/images/campaigns/campaign-monday-reminder-pause.jpg",
-    imageAlt:
-      "AURA Monday Reminder campaign — Mental Wellness for All tagline",
-    href: "/campaign",
-  },
-  {
-    id: "volunteers-mental-health-action-lab-2026",
-    kind: "campaign",
-    enabled: true,
-    title: "Call for Volunteers — Mental Health Action Lab",
-    description:
-      "Volunteers needed for the National Mental Health Action Lab this October at Kuriftu Resort, Entoto. Apply by September 9, 2026.",
-    image: "/images/campaigns/campaign-volunteers-mental-health-action-lab.jpg",
-    imageAlt:
-      "AURA call for volunteers for the National Mental Health Action Lab",
-    href: "/campaign",
-    startsAt: "2026-09-01",
-    endsAt: "2026-10-31",
-  },
-  {
-    id: "family-time-hidden-weight-sep-4-2026",
-    kind: "event",
-    enabled: true,
-    title: "Family Time — The Hidden Weight of Carrying Everything Alone",
-    description:
-      "AURA Family Time session on September 4, 2026 at 9:00 PM (3:00 ምሽት), moderated by Sosina Adane. Join on Telegram @AURA_MHP.",
-    image: "/images/campaigns/event-family-time-hidden-weight-sep-4-2026.jpg",
-    imageAlt:
-      "AURA Family Time event poster with moderator Sosina Adane, September 4 2026",
-    href: "/programs",
-    startsAt: "2026-09-04",
-    endsAt: "2026-09-04",
-  },
-  {
-    id: "virtual-changing-suicide-narrative-sept-6-2026",
-    kind: "event",
-    enabled: true,
-    title: "Virtual Event — Changing the Narrative on Suicide",
-    description:
-      "Live on Google Meet, September 6, 2026 at 7:00 PM EAT. Panel discussion on changing the narrative on suicide.",
-    image: "/images/campaigns/event-virtual-changing-suicide-narrative-sept-6-2026.jpg",
-    imageAlt:
-      "Virtual event poster — Changing the Narrative on Suicide",
-    href: "/programs",
-    startsAt: "2026-09-06",
-    endsAt: "2026-09-06",
-  },
-  {
-    id: "virtual-suicide-narrative-register",
-    kind: "event",
-    enabled: true,
-    title: "Register — Changing the Narrative on Suicide",
-    description:
-      "Registration for the September 6 virtual event with AURA. Live on Google Meet, 7:00 PM EAT.",
-    image: "/images/campaigns/event-virtual-suicide-narrative-register.jpg",
-    imageAlt:
-      "Register now banner for the virtual event Changing the Narrative on Suicide",
-    href: "/programs",
-    startsAt: "2026-09-01",
-    endsAt: "2026-09-06",
-  },
-];
+export const SITE_PROMOTIONS = campaignsJson as SitePromotion[];
 
 function isWithinDates(item: SitePromotion, now: Date): boolean {
   if (item.startsAt) {
@@ -117,6 +38,7 @@ export function getActivePromotions(
   now = new Date(),
 ): SitePromotion[] {
   return SITE_PROMOTIONS.filter((item) => {
+    if (item.status === "preparing") return false;
     if (!item.enabled) return false;
     if (kind && item.kind !== kind) return false;
     return isWithinDates(item, now);
@@ -125,7 +47,7 @@ export function getActivePromotions(
 
 export function getActiveCampaign(now = new Date()): SitePromotion | null {
   for (const item of SITE_PROMOTIONS) {
-    if (!item.enabled || !item.popup) continue;
+    if (item.status === "preparing" || !item.enabled || !item.popup) continue;
     if (!isWithinDates(item, now)) continue;
     return item;
   }

@@ -16,6 +16,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { useBrandDock } from "@/hooks/use-brand-dock";
+import { getSiteCopy } from "@/lib/site-content";
 
 type HeroSlide = {
   id: string;
@@ -33,59 +34,15 @@ type HeroSlide = {
   preTinted?: boolean;
 };
 
-const slides: HeroSlide[] = [
-  {
-    id: "founder-dialogue-session",
-    type: "image",
-    src: "/images/hero/community-dialogue-7.webp",
-    alt: "Dr. Rediet Feleke leading an AURA community mental health dialogue session",
-    duration: 6000, // 6 seconds
-    objectPosition: "object-center",
-    objectPositionStyle: "center 30%", // Centers directly on founder and dialogue participants
-  },
-  {
-    id: "community-dialogue-2",
-    type: "image",
-    src: "/images/hero/community-dialogue-2.webp",
-    alt: "Community dialogue and peer listening session in Addis Ababa",
-    duration: 5000,
-    objectPosition: "object-center",
-  },
-  {
-    id: "community-dialogue-4",
-    type: "image",
-    src: "/images/hero/community-dialogue-4.webp",
-    alt: "AURA community workshop and group participation",
-    duration: 5000,
-    objectPosition: "object-center",
-  },
-  {
-    id: "community-care-5",
-    type: "video",
-    src: "/videos/hero/community-care-5.mp4",
-    poster: "/images/hero/posters/community-care-5.webp",
-    alt: "Community members moving together outdoors",
-    duration: 5000,
-  },
-  {
-    id: "community-dialogue-3",
-    type: "image",
-    src: "/images/hero/community-dialogue-3.webp",
-    alt: "Community members sitting together in supportive connection",
-    duration: 5000,
-    objectPosition: "object-center",
-  },
-  {
-    id: "community-dialogue-6",
-    type: "image",
-    src: "/images/hero/community-dialogue-6.webp",
-    alt: "Engaged participants in mental wellness training",
-    duration: 5000,
-    objectPosition: "object-center",
-  },
-];
-
 const DEFAULT_AUTOPLAY_MS = 5000;
+const heroCopy = getSiteCopy().hero;
+const slides: HeroSlide[] = heroCopy.slides.map((slide) => ({
+  ...slide,
+  type: slide.type === "video" ? "video" : "image",
+  duration: slide.id === "founder-dialogue-session" ? 6000 : 5000,
+  objectPosition: "object-center",
+  objectPositionStyle: slide.id === "founder-dialogue-session" ? "center 30%" : undefined,
+}));
 
 export default function HeroSection() {
   const [index, setIndex] = useState(0);
@@ -232,7 +189,7 @@ export default function HeroSection() {
         </div>
 
         <p className="mt-8 text-xs font-semibold uppercase tracking-[0.2em] text-pearl-white/90 sm:text-sm">
-          Alliance for Understanding Recovery &amp; Awareness
+          {heroCopy.eyebrow}
         </p>
 
         <h1
@@ -242,14 +199,11 @@ export default function HeroSection() {
             lineHeight: 1.1,
           }}
         >
-          Mental Wellbeing for All!
+          {heroCopy.headline}
         </h1>
 
         <p className="mt-4 max-w-2xl text-balance text-sm leading-relaxed text-pearl-white sm:text-base md:text-lg">
-          AURA creates safe spaces for open conversation, recovery support, and
-          mental wellness awareness across Ethiopian communities. We break stigma
-          and foster healing through peer circles, public dialogues, and community
-          care.
+          {heroCopy.body}
         </p>
 
         <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
@@ -257,9 +211,9 @@ export default function HeroSection() {
             asChild
             className="hero-cta h-11 shrink-0 whitespace-nowrap rounded-full bg-pearl-white px-5 text-sm font-semibold text-primary shadow-md hover:bg-pearl-white/90 sm:text-base"
           >
-            <Link href="/resources">
+            <Link href={heroCopy.buttons[0]?.href || "/resources"}>
               <Library className="h-4 w-4 text-primary" />
-              Resources
+              {heroCopy.buttons[0]?.label || "Resources"}
             </Link>
           </Button>
           <Button
@@ -267,9 +221,9 @@ export default function HeroSection() {
             variant="outline"
             className="hero-cta h-11 shrink-0 whitespace-nowrap rounded-full border-2 border-white bg-transparent px-5 text-sm text-white hover:bg-white/20 hover:text-white sm:text-base"
           >
-            <Link href="/programs">
+            <Link href={heroCopy.buttons[1]?.href || "/programs"}>
               <CalendarDays className="h-4 w-4" />
-              Upcoming Events
+              {heroCopy.buttons[1]?.label || "Upcoming Events"}
             </Link>
           </Button>
           <Button
@@ -278,12 +232,12 @@ export default function HeroSection() {
             className="hero-cta h-11 shrink-0 whitespace-nowrap rounded-full border-2 border-white bg-transparent px-5 text-sm text-white hover:bg-white/20 hover:text-white sm:text-base"
           >
             <a
-              href="https://t.me/AURA_MHP"
+              href={heroCopy.buttons[2]?.href || "https://t.me/AURA_MHP"}
               target="_blank"
               rel="noopener noreferrer"
             >
               <Send className="h-4 w-4" />
-              Join the Community
+              {heroCopy.buttons[2]?.label || "Join the Community"}
             </a>
           </Button>
         </div>

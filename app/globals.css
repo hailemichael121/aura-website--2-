@@ -348,3 +348,36 @@
     scroll-behavior: auto !important;
   }
 }
+
+.studio-shell button {
+  border-radius: 9999px;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.studio-shell button[class*="border"]:not(.is-on):not(.studio-nav-active):not(.studio-danger) {
+  background: color-mix(in srgb, white 55%, transparent);
+  color: #1f2937;
+  border-color: color-mix(in srgb, white 70%, transparent);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, white 80%, transparent), 0 8px 20px rgb(15 23 42 / 6%);
+}
+
+.studio-shell button.is-on,
+.studio-shell button.studio-nav-active {
+  background: #0f6b45 !important;
+  color: #fff !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+
+.studio-shell button.studio-nav-active span,
+.studio-shell button.is-on span,
+.studio-shell button.is-on svg {
+  color: #fff !important;
+}
+
+.studio-shell button.studio-danger {
+  background: #dc2626 !important;
+  color: #fff !important;
+  border-color: transparent !important;
+}

@@ -27,6 +27,7 @@ export default function PromotionCard({ item, detailHref }: PromotionCardProps) 
       <div className="flex flex-1 flex-col border-t border-border px-4 py-4 sm:px-5 sm:py-5">
         <p className="text-[11px] font-medium uppercase tracking-[0.12em] text-primary">
           {item.kind === "campaign" ? "Campaign" : "Event"}
+          {item.status === "coming-soon" ? " · Coming soon" : ""}
         </p>
         <h3 className="mt-1.5 text-lg font-bold leading-snug text-foreground">
           {item.title}

@@ -1,0 +1,40 @@
+{
+  "members": [
+    {
+      "name": "Prof. Mubarek Abera Mengistie",
+      "role": "Board Chairman",
+      "photo": "/images/team/member-3.webp",
+      "photoAspect": "portrait",
+      "status": "active",
+      "bio": "Full Professor of Mental Health and Nutrition with over 15 years of experience in academia, health system leadership, and international research collaborations. Lead consultant for national strategic initiatives (UNICEF/MoH) and widely published author. He provides overall board stewardship, focusing on institutional strategy, academic alignment, research integrity, and senior advisory leadership."
+    },
+    {
+      "name": "Ms. Rediet Dadi Tafa",
+      "role": "Vice Chair",
+      "photo": "/images/team/architecture/rediet-dadi.webp",
+      "status": "active",
+      "bio": "Senior Psychologist, Training Director, and Psychotherapist with over 5 years of experience leading nationwide personal development and psychological training initiatives. She leverages her background in trauma-focused therapy and capacity building to ensure our initiatives deliver measurable behavioral change and community impact."
+    },
+    {
+      "name": "Asst. Prof. Anteneh Fikrie Tekola",
+      "role": "Board Secretary",
+      "photo": "/images/team/architecture/anteneh-tekola.webp",
+      "status": "active",
+      "bio": "Assistant Professor of Public Health, Director of Research & International Partnerships at Bule Hora University, external PhD candidate (Maastricht University), and PLoS ONE editor. He ensures our public health and research methodologies are ethically sound, rigorous, and positioned for international institutional partnerships."
+    },
+    {
+      "name": "Dr. Tamrat Tefera Ali",
+      "role": "Board Member",
+      "photo": "/images/team/architecture/tamrat-tefera.webp",
+      "status": "active",
+      "bio": "Assistant professor of Psychiatry, Certified Psychotherapist (Toronto University), and specialist in child and adolescent mental health. He provides strategic guidance to ensure all therapeutic, training, and community outreach programs meet high clinical standards."
+    },
+    {
+      "name": "Ms. Ruth Tesfaye Tegen",
+      "role": "Board Member",
+      "photo": "/images/team/architecture/ruth-tegen.webp",
+      "status": "active",
+      "bio": "Dedicated advocate for youth empowerment and community-driven social initiatives. She focuses on creating inclusive, accessible spaces that empower young people to lead mental health advocacy efforts."
+    }
+  ]
+}
