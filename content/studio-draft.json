@@ -371,7 +371,7 @@
     }
   },
   "workflow": {
-    "hero": "draft",
+    "hero": "ready",
     "footer": "ready",
     "about": "ready",
     "impact": "ready",
