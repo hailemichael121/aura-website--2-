@@ -148,6 +148,7 @@
       "workflow": "ready"
     }
   ],
+  "sections": [],
   "site": {
     "hero": {
       "eyebrow": "Alliance for Understanding Recovery & Awareness",
@@ -371,6 +372,7 @@
     "impact": "ready",
     "helpline": "ready",
     "campaigns": "ready",
-    "board": "ready"
+    "board": "ready",
+    "sections": "ready"
   }
 }
