@@ -67,6 +67,8 @@ export default function StudioEditor({
   const [previewDevice, setPreviewDevice] = useState<"desktop" | "mobile">("desktop");
   const [showOverlay, setShowOverlay] = useState(true);
   const [photoZoom, setPhotoZoom] = useState<string | null>(null);
+  const [slideNotice, setSlideNotice] = useState("");
+  const [focusSlideId, setFocusSlideId] = useState<string | null>(null);
   const frameRef = useRef<HTMLDivElement>(null);
   const [frameHeight, setFrameHeight] = useState(640);
   const formRef = useRef<HTMLFormElement>(null);
@@ -97,6 +99,29 @@ export default function StudioEditor({
   useEffect(() => {
     if (publishState?.ok) router.refresh();
   }, [publishState, router]);
+
+  useEffect(() => {
+    if (!focusSlideId) return;
+    const node = document.getElementById(`slide-card-${focusSlideId}`);
+    node?.scrollIntoView({ behavior: "smooth", block: "center" });
+  }, [focusSlideId, draft.site.hero.slides.length]);
+
+  const addSlide = () => {
+    const id = `slide-${Date.now().toString(36)}`;
+    setDraft((current) => ({
+      ...current,
+      site: {
+        ...current.site,
+        hero: {
+          ...current.site.hero,
+          slides: [...current.site.hero.slides, { id, type: "image", src: "", alt: "" }],
+        },
+      },
+    }));
+    setHeroIndex(draft.site.hero.slides.length);
+    setFocusSlideId(id);
+    setSlideNotice("A new slide was added at the bottom. Choose a picture or video for it.");
+  };
 
   const wide = previewDevice === "desktop";
   const frameWidth = wide ? 1280 : 390;
@@ -542,14 +567,17 @@ export default function StudioEditor({
               <Button type="button" size="sm" className={showOverlay ? "is-on" : ""} variant={showOverlay ? "default" : "outline"} onClick={() => setShowOverlay((on) => !on)}>
                 {showOverlay ? "With overlay" : "Without overlay"}
               </Button>
-              <Button type="button" size="sm" variant="outline" onClick={() => setDraft((c) => ({ ...c, site: { ...c.site, hero: { ...c.site.hero, slides: [...c.site.hero.slides, { id: `slide-${Date.now().toString(36)}`, type: "image", src: "", alt: "" }] } } }))}>
+              <Button type="button" size="sm" variant="outline" onClick={addSlide}>
                 <Plus className="h-4 w-4" /> Add slide
               </Button>
             </div>
+            {slideNotice ? (
+              <p className="rounded-xl border border-primary/20 bg-primary/5 px-3 py-2 text-sm text-primary" role="status">{slideNotice}</p>
+            ) : null}
             {draft.site.hero.slides.map((slide, index) => {
               const media = previews[`slide:${slide.id}`] || studioMedia(slide.src);
               return (
-              <article key={slide.id} className={`overflow-hidden rounded-2xl border bg-background ${heroIndex === index ? "border-primary" : "border-border"}`}>
+              <article id={`slide-card-${slide.id}`} key={slide.id} className={`overflow-hidden rounded-2xl border bg-background ${heroIndex === index || focusSlideId === slide.id ? "border-primary" : "border-border"}`}>
                 <button type="button" className="relative block h-44 w-full bg-zinc-800" onClick={() => { setHeroIndex(index); if (media) setPhotoZoom(media); }}>
                   {slide.type === "video" && media ? (
                     <video src={media} className="h-full w-full object-cover" muted playsInline />
@@ -598,6 +626,11 @@ export default function StudioEditor({
                 </div>
               </article>
             );})}
+            <div className="flex justify-end pt-1">
+              <Button type="button" size="sm" variant="outline" onClick={addSlide}>
+                <Plus className="h-4 w-4" /> Add slide
+              </Button>
+            </div>
           </section>
           <section className={`space-y-3 rounded-2xl border border-border bg-card p-5 ${section === "footer" ? "" : "hidden"}`}>
             <div className="flex flex-wrap items-center justify-between gap-2">
