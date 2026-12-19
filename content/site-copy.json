@@ -1,6 +1,6 @@
 {
   "hero": {
-    "eyebrow": "This is yihun testing it",
+    "eyebrow": "Alliance for Understanding Recovery & Awareness",
     "headline": "Mental Wellbeing for All!",
     "body": "AURA creates safe spaces for open conversation, recovery support, and mental wellness awareness across Ethiopian communities. We break stigma and foster healing through peer circles, public dialogues, and community care.",
     "buttons": [
@@ -54,6 +54,12 @@
         "type": "image",
         "src": "/images/hero/community-dialogue-6.webp",
         "alt": "Engaged participants in mental wellness training"
+      },
+      {
+        "id": "slide-mxu7un41",
+        "type": "image",
+        "src": "",
+        "alt": ""
       }
     ]
   },
